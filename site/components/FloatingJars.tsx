@@ -106,7 +106,7 @@ export function FloatingJar({
       "--ry": `${tilt.y}deg`,
       "--shine-x": `${shine.x}%`,
       "--shine-y": `${shine.y}%`,
-      "--pack-scale": isBag ? (size === 3 ? 0.6 : size === 8 ? 0.8 : 1) : 1,
+      "--pack-scale": isBag ? (size <= 4 ? 0.6 : size === 8 ? 0.8 : 1) : 1,
     } as CSSProperties,
     onPointerEnter: () => onHot?.(flavor.slug),
     onPointerMove: (event: PointerEvent<HTMLElement>) => {

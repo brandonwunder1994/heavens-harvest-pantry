@@ -75,7 +75,7 @@
     "id": "kitchen",
     "title": "Products & prices",
     "steps": [
-      "Open Products & prices. Change 3 oz, 8 oz, and 16 oz prices directly in the product list. Prices are before tax.",
+      "Open Products & prices. Change 4 oz, 8 oz, and 16 oz prices directly in the product list. Prices are before tax.",
       "Clear Available to mark a product sold out. Enter Back on if useful. Check Available to sell it again.",
       "Tap Edit beside a product. Change its name, words, ingredients, allergens, or label pictures. You can also choose No ingredient options and whether it needs the fridge.",
       "Use only omissions that fit the recipe. No shredded coconut still includes coconut oil.",
@@ -91,13 +91,13 @@
     "steps": [
       "Open Print studio, then Product labels. Or tap Print label beside an item in Orders or Bake & pickup. Its bought recipe and size stay saved, even if you removed that product.",
       "Under Whose order this is, choose the exact item. This fills its flavor, purchased size, and No ingredient choices.",
-      "For an extra label, choose a Flavor, then 3 oz, 8 oz, or 16 oz. Gift jars use the same food weight as bags.",
+      "For an extra label, choose a Flavor, then 4 oz, 8 oz, or 16 oz. Gift jars use the same food weight as bags.",
       "Check Ingredients, Allergens, Produced date, and Tracker code. For gifts, use the recipient’s name. Never print the giver’s name.",
       "Tap Save this flavor’s label if you want to keep its words for next time.",
       "Tap Download PNG for T50M Pro. Open the picture in the Katasymbol app.",
       "Choose 50×80 mm tape. Turn the picture sideways if needed. Print one test label. Check that every word fits, then print the rest."
     ],
-    "tip": "Food weights: 3 oz / 85 g, 8 oz / 227 g, 16 oz / 454 g. Check the order choices again when printing the next item."
+    "tip": "Food weights: 4 oz / 113 g, 8 oz / 227 g, 16 oz / 454 g. Check the order choices again when printing the next item."
   },
   {
     "id": "qr",

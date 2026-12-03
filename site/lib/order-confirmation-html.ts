@@ -74,7 +74,7 @@ export function confirmationHtml(
       const title = gift ? "Blessing Jar" : p.flavor.name;
       const detail = gift
         ? p.flavor.name
-        : [p.line.sizeOz ? `${sizeLabel(p.line.sizeOz)} ${p.line.format === "jar" ? "jar" : "bag"}` : p.line.format === "sampler" ? "3 oz sampler bag" : p.line.format, p.line.name ? `for ${p.line.name}` : ""]
+        : [p.line.sizeOz ? `${sizeLabel(p.line.sizeOz)} ${p.line.format === "jar" ? "jar" : "bag"}` : p.line.format === "sampler" ? "4 oz sampler bag" : p.line.format, p.line.name ? `for ${p.line.name}` : ""]
             .filter(Boolean)
             .join(" · ");
       return `<tr>

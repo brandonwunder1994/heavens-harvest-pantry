@@ -94,7 +94,7 @@ export default async function DeliveryPage() {
         <div className="dashed-frame flex flex-col gap-2 bg-paper px-6 py-6">
           <div className="display text-[26px]">Sealable bags</div>
           <p className="text-[17px] leading-snug text-muted">
-            Choose regular resealable bags or 3 oz sampler bags. Order now for porch pickup on {pickupDateLabel(pickupDate())}.
+            Choose regular resealable bags or 4 oz sampler bags. Order now for porch pickup on {pickupDateLabel(pickupDate())}.
           </p>
         </div>
         <div className="dashed-frame flex flex-col gap-2 bg-paper px-6 py-6">

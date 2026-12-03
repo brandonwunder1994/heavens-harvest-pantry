@@ -40,7 +40,7 @@ await page.getByLabel('Product name', { exact: true }).waitFor();
 assert.equal(await page.getByLabel('Product name', { exact: true }).count(), 1);
 await page.getByRole('button', { name: 'Edit', exact: true }).first().click();
 assert.equal(await page.getByLabel('Product name', { exact: true }).count(), 1);
-await page.getByLabel('3 oz', { exact: true }).first().fill('5.75');
+await page.getByLabel('4 oz', { exact: true }).first().fill('5.75');
 assert.equal(await page.getByText('Not saved yet', { exact: true }).count(), 1);
 page.once('dialog', dialog => dialog.dismiss());
 await page.locator('.owner-menu summary').click();
@@ -67,7 +67,7 @@ assert.equal(await page.getByRole('heading', { name: 'Sample Gift Giver', exact:
 assert.equal(await page.getByRole('heading', { name: 'Sample Neighbor', exact: true }).count(), 0);
 await page.goto(origin + '/owner/labels?order=sample-mixed-order&item=1', { waitUntil: 'networkidle' });
 assert.ok((await page.getByLabel('Tracker code', { exact: true }).inputValue()).startsWith('SAMPLE-'));
-assert.equal(await page.getByLabel('Net weight', { exact: true }).inputValue(), 'Net Wt 3 oz (85 g)');
+assert.equal(await page.getByLabel('Net weight', { exact: true }).inputValue(), 'Net Wt 4 oz (113 g)');
 const downloadEvent = page.waitForEvent('download');
 await page.getByRole('button', { name: /Download PNG/ }).click();
 const downloaded = fs.readFileSync(await (await downloadEvent).path());

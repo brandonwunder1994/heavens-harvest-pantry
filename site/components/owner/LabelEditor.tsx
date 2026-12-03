@@ -53,7 +53,7 @@ export function LabelEditor({
   const [scriptureText, setScriptureText] = useState(opening?.scripture.text ?? settings.scripture.text);
   const [scriptureRef, setScriptureRef] = useState(opening?.scripture.reference ?? settings.scripture.reference);
   const [size, setSize] = useState<LabelSize>(initialItem ? initialItem.gift ? "jar" : "bag" : opening?.size ?? "bag");
-  const [sizeOz, setSizeOz] = useState<SizeOz>(initialItem?.sizeOz ?? 16);
+  const [sizeOz, setSizeOz] = useState<SizeOz>(initialItem?.sizeOz === 3 ? 4 : initialItem?.sizeOz ?? 16);
   const [omissions,setOmissions]=useState<Omission[]>(initialItem?.omissions ?? []);
   const [netWeight, setNetWeight] = useState(purchasedWeight(initialItem?.sizeOz ?? 16));
   const [producedDate, setProducedDate] = useState(todayIso);
@@ -115,7 +115,7 @@ export function LabelEditor({
     if (matched && only) {
       loadFlavor(matched.slug);
       setSize(only.gift?"jar":"bag");
-      setSizeOz(only.sizeOz??(only.format==="sampler"?3:16));
+      setSizeOz(only.sizeOz===3?4:only.sizeOz??(only.format==="sampler"?4:16));
       setNetWeight(purchasedWeight(only.sizeOz??(only.format==="sampler"?3:16)));
       setOmissions(only.omissions??[]);
       setTitle(only.name);

@@ -97,7 +97,7 @@ Sources: [Peoria rates](https://azdor.gov/model-city-tax-code/city-profile/peori
 [food exemption](https://www.azleg.gov/ars/42/05102.htm),
 [2026 state/county rates](https://selectmesa.com/business-environment/taxes/),
 [container charges](https://azdor.gov/model-city-tax-code/articles-and-sections/retail-sales-sale-containers-paper-products-and-labels).
-Owner-approved 3 oz sampler prices: granola $5, candied almonds $6. These are
+Owner-approved 4 oz sampler prices (was 3 oz until December 2026): granola $5, candied almonds $6. These are
 saved in the live menu; full-size prices are unchanged.
 
 `scripts/stripe-readiness.mjs` reads account readiness (or existing tax settings

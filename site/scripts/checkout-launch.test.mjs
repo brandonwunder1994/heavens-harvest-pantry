@@ -49,7 +49,7 @@ test("Stripe's line items equal the displayed total, including gift jars", () =>
   const params = checkoutSessionParams(defaultShop, order, totals, "https://example.com");
   assert.equal(params.line_items.reduce((sum, p) => sum + p.quantity * p.price_data.unit_amount, 0), totals.totalCents);
   assert.equal(totals.giftJarCents, 200);
-  assert.match(params.line_items[0].price_data.product_data.name, /3 oz bag/);
+  assert.match(params.line_items[0].price_data.product_data.name, /4 oz bag/);
   assert.equal(params.ui_mode, "embedded_page");
   assert.deepEqual(params.payment_method_types, ["card"]);
   assert.equal(params.success_url, undefined);

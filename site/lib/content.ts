@@ -57,7 +57,7 @@ export type Flavor = {
   allergens: string;
   bagPrice: number;
   jarPrice: number;
-  /** Price in dollars for a 3 oz sampler bag. */
+  /** Price in dollars for a 4 oz sampler bag. */
   samplerPrice?: number;
   soldOut?: boolean;
   backOn?: string;
@@ -91,7 +91,7 @@ export type JarRules = {
 export const jarRules: JarRules = {
   creditDollars: 2,
   bonusPoints: 5,
-  bagSize: "3 oz, 8 oz, or 1 lb",
+  bagSize: "4 oz, 8 oz, or 1 lb",
   jarSize: "16-ounce glass mason jar",
 };
 

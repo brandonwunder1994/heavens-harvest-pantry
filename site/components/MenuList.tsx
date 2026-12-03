@@ -19,7 +19,7 @@ export function MenuList({ shop }: { shop: Shop }) {
             </Link>
             <span className="leader-dots" aria-hidden="true" />
             <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-sage sm:text-[12px]">
-              3 oz · 8 oz · 1 lb
+              4 oz · 8 oz · 1 lb
             </span>
           </div>
           <p

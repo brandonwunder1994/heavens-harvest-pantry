@@ -142,7 +142,7 @@ export default async function HomePage() {
             <FloatingJar flavor={samplePack(shop)} format="bag" mark="none" />
           </div>
           <p className="text-[18px] leading-snug text-bark">
-            Choose a 3 oz, 8 oz, or 1 lb bag. Next pickups: {nextPickups()}.
+            Choose a 4 oz, 8 oz, or 1 lb bag. Next pickups: {nextPickups()}.
           </p>
           <p className="text-[15px] italic text-sage">Order by Tuesday at 9 p.m. for Friday or Saturday porch pickup.</p>
         </aside>

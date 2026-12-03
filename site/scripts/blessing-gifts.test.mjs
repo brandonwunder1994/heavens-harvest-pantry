@@ -8,7 +8,7 @@ import { pickupDate } from "../lib/fulfilment.ts";
 
 function orderFor(flavor, sizeOz, gift = true) {
   return {
-    lines: [{ slug: flavor.slug, sizeOz, format: sizeOz === 3 ? "sampler" : "jar", qty: 1,
+    lines: [{ slug: flavor.slug, sizeOz, format: sizeOz === 4 ? "sampler" : "jar", qty: 1,
       ...(gift ? { gift: { id: "gift-check", recipientName: "Neighbor", address: "123 Example Lane", inVistancia: true } } : {}),
     }],
     jarsReturned: 0, blessingBags: 0,
@@ -31,13 +31,13 @@ test("all available flavors support 8 oz and 16 oz blessing gifts with a $7 add-
   }
 });
 
-test("3 oz blessing gifts are refused while regular 3 oz bags remain available", () => {
+test("4 oz blessing gifts are refused while regular 4 oz bags remain available", () => {
   for (const flavor of defaultShop.flavors.filter(f => !f.sizes)) {
-    const gift = validateOrder(defaultShop, orderFor(flavor, 3));
+    const gift = validateOrder(defaultShop, orderFor(flavor, 4));
     assert.equal(gift.ok, false);
     assert.match(gift.errors.gifts, /8 oz or 1 lb/);
-    assert.equal(validateOrder(defaultShop, orderFor(flavor, 3, false)).ok, true);
-    const legacy = orderFor(flavor, 3);
+    assert.equal(validateOrder(defaultShop, orderFor(flavor, 4, false)).ok, true);
+    const legacy = orderFor(flavor, 4);
     delete legacy.lines[0].sizeOz;
     assert.equal(validateOrder(defaultShop, legacy).ok, false);
   }

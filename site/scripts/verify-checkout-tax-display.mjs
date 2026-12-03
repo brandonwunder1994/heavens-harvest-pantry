@@ -21,7 +21,7 @@ const gift = { id: "tax-check", recipientName: "Example Neighbor", address: "Exa
 for (const [name, lines] of [
   ["food", [line()]],
   ["quantity-rounding", [line({ qty: 3 })]],
-  ["separate-lines-rounding", [line(), line({ sizeOz: 3 })]],
+  ["separate-lines-rounding", [line(), line({ sizeOz: 4 })]],
   ["gift", [line({ gift, format: "jar", qty: 2 })]],
   ["mixed", [line({ qty: 3 }), line({ gift, format: "jar", sizeOz: 16 })]],
 ]) {

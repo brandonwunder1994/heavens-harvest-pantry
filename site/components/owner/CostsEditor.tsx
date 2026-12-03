@@ -31,7 +31,7 @@ export function CostsEditor({ initial, flavors }: { initial: Costs; flavors: Cos
       ...costs,
       ingredients: costs.ingredients.filter(i => i.id !== id),
       recipes: Object.fromEntries(Object.entries(costs.recipes).map(([slug, r]) => [slug, { ...r, lines: strip(r.lines) }])),
-      packaging: { "3": strip(costs.packaging["3"]), "8": strip(costs.packaging["8"]), "16": strip(costs.packaging["16"]) },
+      packaging: { "4": strip(costs.packaging["4"]), "8": strip(costs.packaging["8"]), "16": strip(costs.packaging["16"]) },
     });
   };
   const recipeOf = (slug: string) => costs.recipes[slug] ?? { yieldOz: 0, lines: [] };

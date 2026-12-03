@@ -1,5 +1,6 @@
 import type { Flavor } from "@/lib/content";
 import { extrasPickupDays, todayAZ, type PickupPeriod } from "@/lib/fulfilment";
+import { currentSize } from "@/lib/products";
 
 /**
  * "Extras": the bags left over after the weekend's bake, posted on Instagram
@@ -12,8 +13,8 @@ import { extrasPickupDays, todayAZ, type PickupPeriod } from "@/lib/fulfilment";
  * lives in lib/extras-store.ts.
  */
 
-export type ExtraSize = 3 | 8 | 16;
-export const EXTRA_SIZES: readonly ExtraSize[] = [3, 8, 16];
+export type ExtraSize = 4 | 8 | 16;
+export const EXTRA_SIZES: readonly ExtraSize[] = [4, 8, 16];
 
 /** What she saves. `qty` is the total she has to sell; the site subtracts what has been claimed. */
 export type ExtraItem = { slug: string; sizeOz: ExtraSize; qty: number; price: number; setAt: string };
@@ -107,7 +108,7 @@ export function cleanExtras(raw: unknown, now = Date.now()): ExtrasSetting {
   const items: ExtraItem[] = [];
   for (const row of (Array.isArray(value.items) ? value.items : []).slice(0, 40)) {
     const slug = text(row?.slug, 80);
-    const sizeOz = Number(row?.sizeOz) as ExtraSize;
+    const sizeOz = currentSize(row?.sizeOz) as ExtraSize;
     const price = Math.round(Number(row?.price) * 100) / 100;
     const qty = Math.floor(Number(row?.qty));
     if (!slug || !EXTRA_SIZES.includes(sizeOz) || !Number.isFinite(price) || price < 0.5 || price > 999 || !Number.isFinite(qty) || qty < 0 || qty > 500) continue;
@@ -140,7 +141,7 @@ export function extraFlavor(base: Flavor, item: ExtraItem, remaining: number): F
     slug: extraSlug(base.slug, item.sizeOz),
     name: `${base.name} · ready now`,
     blurb: "Fresh from this week's bake, ready for pickup on the days shown.",
-    sizePrices: { 3: price, 8: price, 16: price },
+    sizePrices: { 4: price, 8: price, 16: price },
     bagPrice: price,
     jarPrice: price,
     samplerPrice: price,

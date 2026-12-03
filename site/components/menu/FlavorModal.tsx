@@ -58,7 +58,7 @@ function FlavorSheet({flavor:entry,onClose}:{flavor:Flavor;onClose:()=>void}) {
               flavor={flavor}
               featured
               linked={false}
-              format={size === 3 ? "sampler" : "bag"}
+              format={size === 4 ? "sampler" : "bag"}
               sizeOz={size}
               mark="none"
             />

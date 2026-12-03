@@ -36,7 +36,7 @@ try {
   await page.getByRole("dialog").waitFor();
   const omission = page.getByRole("checkbox", { name: "No apples", exact: true });
   if (await omission.count()) await omission.check();
-  for (const size of ["3 oz", "8 oz", "1 lb"]) {
+  for (const size of ["4 oz", "8 oz", "1 lb"]) {
     await page.getByRole("button", { name: new RegExp("^" + size.replaceAll("/", "\\/" ) + " ·") }).click();
     await page.getByRole("button", { name: `Add ${size} bag`, exact: true }).click();
   }
@@ -49,7 +49,7 @@ try {
   await page.getByText("$36.00", { exact: true }).waitFor();
   await page.reload({ waitUntil: "networkidle" });
   await page.getByText("$36.00", { exact: true }).waitFor();
-  await page.getByRole("button", { name: /^One fewer.*3 oz/ }).first().click();
+  await page.getByRole("button", { name: /^One fewer.*4 oz/ }).first().click();
   await page.getByText("$31.00", { exact: true }).waitFor();
   await page.getByRole("button", { name: "Choose a blessing gift", exact: true }).click();
   await page.getByRole("button", { name: "Add this gift", exact: true }).click();

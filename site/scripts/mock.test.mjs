@@ -12,7 +12,7 @@ function order(lines,details={}) {
   assert.equal(result.ok,true,JSON.stringify(result.errors));
   return {order:result.order,totals:result.totals};
 }
-const line=(slug,sizeOz=3)=>({slug,format:"bag",qty:1,sizeOz});
+const line=(slug,sizeOz=4)=>({slug,format:"bag",qty:1,sizeOz});
 test("practice rejects missing, live and mixed Stripe credentials",()=>{
   assert.equal(mockKeysValid({}),false);
   assert.equal(mockKeysValid({STRIPE_MOCK_SECRET_KEY:"sk_live_fake",STRIPE_MOCK_PUBLISHABLE_KEY:"pk_test_fake"}),false);

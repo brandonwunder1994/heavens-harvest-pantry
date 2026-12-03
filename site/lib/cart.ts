@@ -99,7 +99,7 @@ export function lineKey(line: Pick<CartLine, "slug" | "format" | "name" | "sizeO
 }
 
 /** Ready-now extras are already baked, so they take one unit of bake space each instead of their ounces. */
-export const lineWeight = (line: CartLine) => isExtraSlug(line.slug) ? line.qty : (line.sizeOz ?? (line.format === "sampler" ? 3 : 16)) * line.qty;
+export const lineWeight = (line: CartLine) => isExtraSlug(line.slug) ? line.qty : (line.sizeOz ?? (line.format === "sampler" ? 4 : 16)) * line.qty;
 export const orderWeight = (lines: CartLine[]) => lines.reduce((n, line) => n + lineWeight(line), 0);
 
 /** Drops anything that no longer exists or is sold out, and clamps quantities. */
@@ -110,11 +110,11 @@ export function sanitizeCart(shop: Shop, lines: CartLine[]): CartLine[] {
     // A ready-now extra is exactly one size and is never a blessing gift, whatever the browser says.
     const extra = isExtraSlug(raw.slug) ? baseOfExtra(raw.slug) : null;
     if (isExtraSlug(raw.slug) && !extra) continue;
-    const line: CartLine = extra ? { slug: raw.slug, qty: raw.qty, sizeOz: extra.sizeOz, format: extra.sizeOz === 3 ? "sampler" : "bag" } : raw;
+    const line: CartLine = extra ? { slug: raw.slug, qty: raw.qty, sizeOz: extra.sizeOz, format: extra.sizeOz === 4 ? "sampler" : "bag" } : (raw.sizeOz as number) === 3 ? { ...raw, sizeOz: 4 } : raw;
     const flavor = findFlavor(shop, line.slug);
     if (!flavor || flavor.soldOut) continue;
     if (line.format !== "jar" && line.format !== "bag" && line.format !== "sampler") continue;
-    if (line.sizeOz !== undefined && ![3, 8, 16].includes(line.sizeOz)) continue;
+    if (line.sizeOz !== undefined && ![4, 8, 16].includes(line.sizeOz)) continue;
     if (line.sizeOz !== undefined && !flavorSizes(flavor).includes(line.sizeOz)) continue;
     const qty = Math.floor(Number(line.qty));
     if (!Number.isFinite(qty) || qty < 1) continue;
@@ -191,7 +191,7 @@ function clamp(value: number, min: number, max: number): number {
 
 export function describeLine(p: PricedLine): string {
   const named = p.line.name ? ` for ${p.line.name}` : "";
-  const format = p.line.sizeOz ? `${sizeLabel(p.line.sizeOz)} ${p.line.gift ? "blessing jar" : "bag"}` : p.line.format === "sampler" ? "3 oz sampler bag" : p.line.format;
+  const format = p.line.sizeOz ? `${sizeLabel(p.line.sizeOz)} ${p.line.gift ? "blessing jar" : "bag"}` : p.line.format === "sampler" ? "4 oz sampler bag" : p.line.format;
   const omissions = cleanOmissions(p.line.omissions).map(o => omissionLabel[o]).join(", ");
   return `${p.flavor.name}${named}, ${format}${p.line.qty > 1 ? ` ×${p.line.qty}` : ""}${omissions ? ` · ${omissions}` : ""}${p.line.gift ? ` · for ${p.line.gift.recipientName}` : ""}`;
 }

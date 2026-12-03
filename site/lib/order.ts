@@ -80,13 +80,13 @@ export function validateOrder(shop: Shop, input: unknown): ValidationResult {
     if (isExtraSlug(line.slug) && line.gift) errors.gifts = "Ready-now extras cannot be sent as blessing gifts.";
     const flavor = shop.flavors.find(f => f.slug === line.slug);
     if (!flavor) continue;
-    if (line.sizeOz !== undefined && ![3, 8, 16].includes(line.sizeOz)) errors.lines = "Choose a 3 oz, 8 oz, or 1 lb size.";
+    if (line.sizeOz !== undefined && ![4, 8, 16].includes(line.sizeOz)) errors.lines = "Choose a 4 oz, 8 oz, or 1 lb size.";
     if (line.sizeOz !== undefined && !flavorSizes(flavor).includes(line.sizeOz)) errors.lines = "That size is not offered for this flavor. Please choose again.";
     if (line.omissions !== undefined && (!Array.isArray(line.omissions) || line.omissions.some(o => !OMISSIONS.includes(o as Omission) || !flavor.allowedOmissions?.includes(o)))) errors.lines = "One ingredient option is no longer offered. Please choose again.";
     if (line.gift) {
       if(giftIds.has(line.gift.id))errors.gifts="Please add each gift as a separate recipient selection.";
       giftIds.add(line.gift.id);
-      const giftSize = line.sizeOz ?? (line.format === "sampler" ? 3 : 16);
+      const giftSize = line.sizeOz ?? (line.format === "sampler" ? 4 : 16);
       if (!BLESSING_SIZES.some(size => size === giftSize)) errors.gifts = "Choose an 8 oz or 1 lb size for each blessing gift.";
       if (typeof line.gift.id !== "string" || !line.gift.id || clean(line.gift.recipientName, 80).length < 2 || clean(line.gift.address, 250).length < 8 || line.gift.inVistancia !== true) errors.gifts = "Each blessing gift needs a recipient, delivery address, and confirmation that it is in Vistancia.";
     }

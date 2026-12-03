@@ -43,7 +43,7 @@ try{
  process.env.RESEND_API_KEY='isolated-test-placeholder';process.env.MAIL_FROM='sample@example.com';process.env.NEXT_PUBLIC_SITE_URL='https://example.com';
  const store=await import('../lib/order-store.ts');
  const {defaultShop}=await import('../lib/content.ts');const {priceOrder}=await import('../lib/cart.ts');
- const lines=[{slug:defaultShop.flavors[0].slug,format:'bag',sizeOz:3,qty:1}];
+ const lines=[{slug:defaultShop.flavors[0].slug,format:'bag',sizeOz:4,qty:1}];
  const totals=priceOrder(defaultShop,lines,{jarsReturned:0,blessingBags:0});
  const snapshot={order:{lines,jarsReturned:0,blessingBags:0,details:{bakeId:'2099-01-09',runDate:'2099-01-09',pickupPeriod:'morning',name:'Sample Customer',method:'dropoff'}},totals};
  const id=randomUUID();await sql.query(`select * from ${schema}.reserve_bake_order($1::uuid,$2,'2099-01-09',3,$3::jsonb)`,[id,id,JSON.stringify(snapshot)]);

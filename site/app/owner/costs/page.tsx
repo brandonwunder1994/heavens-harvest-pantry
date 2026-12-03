@@ -14,12 +14,12 @@ import type { Order } from "@/lib/orders";
 import type { Flavor } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
-const priceOf = (f: Flavor, size: number) => f.sizePrices?.[size as 3 | 8 | 16] ?? (size === 3 ? f.samplerPrice ?? 5 : f.bagPrice);
+const priceOf = (f: Flavor, size: number) => f.sizePrices?.[size as 4 | 8 | 16] ?? (size === 4 ? f.samplerPrice ?? 5 : f.bagPrice);
 
 export default async function CostsPage() {
   if (!(await isSignedIn())) redirect("/owner/login");
   const [{ shop, live }, { costs, live: costsLive }, { result, warning }] = await Promise.all([readShop(), readCosts(), ownerOrders()]);
-  const flavors: CostFlavor[] = shop.flavors.map(f => ({ slug: f.slug, name: f.name, prices: { "3": priceOf(f, 3), "8": priceOf(f, 8), "16": priceOf(f, 16) } }));
+  const flavors: CostFlavor[] = shop.flavors.map(f => ({ slug: f.slug, name: f.name, prices: { "4": priceOf(f, 4), "8": priceOf(f, 8), "16": priceOf(f, 16) } }));
 
   // Sales, bake by bake, at the price each bag actually sold for (before tax).
   const orders: Order[] = result.status === "ok" ? result.orders : [];

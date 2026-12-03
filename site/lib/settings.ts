@@ -89,7 +89,7 @@ export async function saveSetting(key: EditableKey, value: unknown): Promise<Sav
   if (!check.ok) return check;
   // Persist current product prices once. Legacy aliases are derived on read.
   const saved = key === "flavors" ? mergeFlavors(value).map(f => ({ ...f,
-    sizePrices: f.sizePrices ?? { 3: f.samplerPrice ?? 5, 8: f.category === "almonds" ? 12 : 10, 16: f.bagPrice },
+    sizePrices: f.sizePrices ?? { 4: f.samplerPrice ?? 5, 8: f.category === "almonds" ? 12 : 10, 16: f.bagPrice },
     bagPrice: undefined, jarPrice: undefined, samplerPrice: undefined, addIns: undefined,
   })) : value;
 

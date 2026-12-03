@@ -9,7 +9,7 @@ import type { CheckoutTax } from "@/lib/checkout-tax";
 export function checkoutSessionParams(shop: Shop, order: OrderRequest, totals: Totals, origin: string, discounts?: Stripe.Checkout.SessionCreateParams.Discount[], tax: CheckoutTax = null): Stripe.Checkout.SessionCreateParams {
   const lineItems: Stripe.Checkout.SessionCreateParams.LineItem[] = totals.lines.flatMap(p => {
     const gift = p.line.gift;
-    const size = p.line.sizeOz ?? (p.line.format === "sampler" ? 3 : 16);
+    const size = p.line.sizeOz ?? (p.line.format === "sampler" ? 4 : 16);
     const food: Stripe.Checkout.SessionCreateParams.LineItem = {
       quantity: p.line.qty,
       ...(tax ? { tax_rates: [tax.foodRateId] } : {}),
