@@ -1,5 +1,6 @@
 import Link from "@/components/ShopLink";
 import { type Shop } from "@/lib/content";
+import { flavorSizes, sizeLabel } from "@/lib/products";
 
 /**
  * The menu as a printed bill of fare: name and dot leaders. Used on the
@@ -19,7 +20,7 @@ export function MenuList({ shop }: { shop: Shop }) {
             </Link>
             <span className="leader-dots" aria-hidden="true" />
             <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em] text-sage sm:text-[12px]">
-              4 oz · 8 oz · 1 lb
+              {flavorSizes(flavor).map(sizeLabel).join(" · ")}
             </span>
           </div>
           <p

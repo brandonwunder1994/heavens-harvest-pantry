@@ -1,3 +1,4 @@
+import { flavorSizes, sizePrice, smallSize } from "@/lib/products";
 import { redirect } from "next/navigation";
 import { CannotReach, OwnerHeading, OwnerShell } from "@/components/owner/Shell";
 import { CostsEditor, type CostFlavor } from "@/components/owner/CostsEditor";
@@ -14,12 +15,12 @@ import type { Order } from "@/lib/orders";
 import type { Flavor } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
-const priceOf = (f: Flavor, size: number) => f.sizePrices?.[size as 4 | 8 | 16] ?? (size === 4 ? f.samplerPrice ?? 5 : f.bagPrice);
+const priceOf = (f: Flavor, size: number) => sizePrice(f, size);
 
 export default async function CostsPage() {
   if (!(await isSignedIn())) redirect("/owner/login");
   const [{ shop, live }, { costs, live: costsLive }, { result, warning }] = await Promise.all([readShop(), readCosts(), ownerOrders()]);
-  const flavors: CostFlavor[] = shop.flavors.map(f => ({ slug: f.slug, name: f.name, prices: { "4": priceOf(f, 4), "8": priceOf(f, 8), "16": priceOf(f, 16) } }));
+  const flavors: CostFlavor[] = shop.flavors.map(f => ({ slug: f.slug, name: f.name, prices: Object.fromEntries(flavorSizes(f).map(s => [String(s), priceOf(f, s)])) }));
 
   // Sales, bake by bake, at the price each bag actually sold for (before tax).
   const orders: Order[] = result.status === "ok" ? result.orders : [];
@@ -32,7 +33,7 @@ export default async function CostsPage() {
       const base = baseOfExtra(i.slug)?.slug ?? i.slug;
       const flavor = shop.flavors.find(f => f.slug === base);
       if (!flavor) return [];
-      const size = i.sizeOz ?? (i.format === "sampler" ? 3 : 16);
+      const size = i.sizeOz ?? (i.format === "sampler" ? smallSize(flavor) : 16);
       const sold = i.priceCents !== undefined ? (i.priceCents - (i.gift ? Math.round(shop.blessingBag.price * 100) : 0)) / 100 : priceOf(flavor, size);
       return [{ slug: base, sizeOz: size, qty: i.qty, priceEach: sold }];
     }));

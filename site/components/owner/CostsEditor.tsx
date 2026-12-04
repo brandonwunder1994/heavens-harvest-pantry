@@ -9,7 +9,7 @@ import {
   type Costs, type Ingredient, type RecipeLine, type SizeKey, type Unit,
 } from "@/lib/costs";
 
-export type CostFlavor = { slug: string; name: string; prices: Record<SizeKey, number> };
+export type CostFlavor = { slug: string; name: string; prices: Partial<Record<SizeKey, number>> };
 
 const sizeName = (k: SizeKey) => (k === "16" ? "1 lb" : `${k} oz`);
 const unitName: Record<Unit, string> = { oz: "ounces", lb: "pounds", each: "pieces (each)" };
@@ -31,7 +31,7 @@ export function CostsEditor({ initial, flavors }: { initial: Costs; flavors: Cos
       ...costs,
       ingredients: costs.ingredients.filter(i => i.id !== id),
       recipes: Object.fromEntries(Object.entries(costs.recipes).map(([slug, r]) => [slug, { ...r, lines: strip(r.lines) }])),
-      packaging: { "4": strip(costs.packaging["4"]), "8": strip(costs.packaging["8"]), "16": strip(costs.packaging["16"]) },
+      packaging: { "3": strip(costs.packaging["3"]), "4": strip(costs.packaging["4"]), "8": strip(costs.packaging["8"]), "16": strip(costs.packaging["16"]) },
     });
   };
   const recipeOf = (slug: string) => costs.recipes[slug] ?? { yieldOz: 0, lines: [] };
@@ -129,16 +129,16 @@ export function CostsEditor({ initial, flavors }: { initial: Costs; flavors: Cos
                 <table className="owner-table">
                   <thead><tr><th>Size</th><th>Price</th><th>Ingredients</th><th>Bag + sticker</th><th>Card fee</th><th>You keep</th></tr></thead>
                   <tbody>
-                    {SIZE_KEYS.map(size => {
+                    {SIZE_KEYS.filter(size => f.prices[size] !== undefined).map(size => {
                       const c = bagCost(costs, f.slug, Number(size));
-                      const m = bagMargin(costs, f.slug, Number(size), f.prices[size]);
+                      const m = bagMargin(costs, f.slug, Number(size), f.prices[size] ?? 0);
                       return (
                         <tr key={size}>
                           <td>{sizeName(size)}</td>
-                          <td className="tabular-nums">{dollars(f.prices[size])}</td>
+                          <td className="tabular-nums">{dollars(f.prices[size] ?? 0)}</td>
                           <td className="tabular-nums">{c ? dollars(c.ingredients) : "—"}</td>
                           <td className="tabular-nums">{c ? dollars(c.packaging) : "—"}</td>
-                          <td className="tabular-nums">{m ? dollars(f.prices[size] * (costs.feePercent / 100)) : "—"}</td>
+                          <td className="tabular-nums">{m ? dollars((f.prices[size] ?? 0) * (costs.feePercent / 100)) : "—"}</td>
                           <td className="tabular-nums font-semibold">{m ? `${dollars(m.profit)} (${Math.round(m.marginPct)}%)` : "Fill in the recipe"}</td>
                         </tr>
                       );

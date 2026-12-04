@@ -14,7 +14,7 @@ import {
   type Verse,
 } from "@/lib/content";
 import { sanitizeFlavorMarks } from "@/lib/flavor-marks";
-import { cleanOmissions, currentSize } from "@/lib/products";
+import { cleanOmissions, isSmall, smallSize } from "@/lib/products";
 
 /**
  * Reading her saved settings back, and checking what she is about to save.
@@ -68,7 +68,7 @@ export const limits = {
 
 // ---------------------------------------------------------------- merging
 
-/** The smallest bag's price. Prices saved before it became 4 oz sit under 3. */
+/** The small bag's price: saved under 4 for granola, 3 for nuts, and under 3 for everything before December 2026. */
 const smallest = (prices: unknown): unknown => asObject(prices)[4] ?? asObject(prices)[3];
 
 const asObject = (value: unknown): Record<string, unknown> =>
@@ -137,11 +137,11 @@ export function mergeFlavors(value: unknown): Flavor[] {
       bagPrice: f.sizePrices ? price(asObject(f.sizePrices)[16], price(f.bagPrice, 0)) : price(f.bagPrice, 0),
       jarPrice: f.sizePrices ? price(asObject(f.sizePrices)[16], price(f.bagPrice, 0)) : price(f.jarPrice, 0),
       samplerPrice: f.sizePrices ? price(smallest(f.sizePrices), price(f.samplerPrice, 5)) : price(f.samplerPrice, price(f.bagPrice, 0)),
-      ...(f.sizePrices ? { sizePrices: { 4: price(smallest(f.sizePrices), price(f.samplerPrice, 5)), 8: price(asObject(f.sizePrices)[8], 10), 16: price(asObject(f.sizePrices)[16], price(f.bagPrice, 16)) } } : {}),
+      ...(f.sizePrices ? { sizePrices: { [smallSize({ slug, name, category: f.category === "almonds" ? "almonds" : "granola" })]: price(smallest(f.sizePrices), price(f.samplerPrice, 5)), 8: price(asObject(f.sizePrices)[8], 10), 16: price(asObject(f.sizePrices)[16], price(f.bagPrice, 16)) } } : {}),
       allowedOmissions: cleanOmissions(f.allowedOmissions),
       requiresCooling: f.requiresCooling === true,
       category: f.category === "almonds" ? "almonds" : "granola",
-      ...(Array.isArray(f.sizes) && f.sizes.some(s => s === 8 || s === 16) ? { sizes: ([4, 8, 16] as const).filter(s => (f.sizes as unknown[]).some(v => currentSize(v) === s)) } : {}),
+      ...(Array.isArray(f.sizes) && f.sizes.some(s => s === 8 || s === 16) ? { sizes: ([smallSize({ slug, name, category: f.category === "almonds" ? "almonds" : "granola" }), 8, 16] as const).filter(s => (f.sizes as unknown[]).some(v => v === s || (isSmall(v) && isSmall(s)))) } : {}),
       soldOut,
       backOn: soldOut ? text(f.backOn, "", limits.day) || undefined : undefined,
       ...(icons.length ? { icons } : {}),
@@ -344,7 +344,7 @@ function checkFlavors(value: unknown): Check {
     if (!f.sizePrices) for (const [label, raw2] of [
       ["bag", f.bagPrice],
       ["jar", f.jarPrice],
-      ["4 oz sampler", f.samplerPrice ?? f.bagPrice],
+      ["small bag", f.samplerPrice ?? f.bagPrice],
     ] as const) {
       const n = Number(raw2);
       if (!Number.isFinite(n) || n <= 0) {
@@ -352,9 +352,9 @@ function checkFlavors(value: unknown): Check {
       }
       if (n > 999) return bad(`${name}'s ${label} price looks like a slip. Keep it under $999.`);
     }
-    if (f.sizePrices) for (const size of [4, 8, 16]) {
-      const n = Number(size === 4 ? smallest(f.sizePrices) : asObject(f.sizePrices)[size]);
-      if (!Number.isFinite(n) || n < 0.01 || n > 999 || Math.abs(n * 100 - Math.round(n * 100)) > 0.00001) return bad(`${name} needs a price between $0.01 and $999, using cents, for its ${size} oz bag.`);
+    if (f.sizePrices) for (const size of ["small", 8, 16] as const) {
+      const n = Number(size === "small" ? smallest(f.sizePrices) : asObject(f.sizePrices)[size]);
+      if (!Number.isFinite(n) || n < 0.01 || n > 999 || Math.abs(n * 100 - Math.round(n * 100)) > 0.00001) return bad(`${name} needs a price between $0.01 and $999, using cents, for its ${size === "small" ? "small" : `${size} oz`} bag.`);
     }
   }
   return good;

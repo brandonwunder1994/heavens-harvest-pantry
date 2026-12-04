@@ -41,7 +41,7 @@ export const delivery: Delivery = {
 };
 
 export type Flavor = {
-  sizePrices?: Record<SizeOz, number>;
+  sizePrices?: Partial<Record<SizeOz, number>>;
   allowedOmissions?: Omission[];
   requiresCooling?: boolean;
   category?: "granola" | "almonds";
@@ -57,7 +57,7 @@ export type Flavor = {
   allergens: string;
   bagPrice: number;
   jarPrice: number;
-  /** Price in dollars for a 4 oz sampler bag. */
+  /** Price in dollars for the small bag (4 oz granola, 3 oz nuts). */
   samplerPrice?: number;
   soldOut?: boolean;
   backOn?: string;
@@ -91,7 +91,7 @@ export type JarRules = {
 export const jarRules: JarRules = {
   creditDollars: 2,
   bonusPoints: 5,
-  bagSize: "4 oz, 8 oz, or 1 lb",
+  bagSize: "4 oz (3 oz for nuts), 8 oz, or 1 lb",
   jarSize: "16-ounce glass mason jar",
 };
 

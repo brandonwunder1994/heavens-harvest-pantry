@@ -1,6 +1,6 @@
 import type { Omission, SizeOz } from "@/lib/products";
 import type { CartLine } from "@/lib/cart";
-export type OrderItem = { priceCents?: number; qty: number; name: string; format: "jar" | "bag" | "sampler"; slug?:string; /** 3 only on orders placed before the smallest bag became 4 oz. */ sizeOz?:SizeOz|3; omissions?:Omission[]; gift?:CartLine["gift"]; ingredients?:string; allergens?:string; requiresCooling?:boolean };
+export type OrderItem = { priceCents?: number; qty: number; name: string; format: "jar" | "bag" | "sampler"; slug?:string; sizeOz?:SizeOz; omissions?:Omission[]; gift?:CartLine["gift"]; ingredients?:string; allergens?:string; requiresCooling?:boolean };
 
 export type Order = {
   bakeId?:string;

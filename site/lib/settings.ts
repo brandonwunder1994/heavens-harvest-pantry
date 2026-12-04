@@ -7,6 +7,7 @@ import { weeklyVerse } from "@/lib/verses";
 import { guideSample } from "@/lib/handoff-sample";
 import { cleanExtras, liveExtras } from "@/lib/extras";
 import { extrasClaimed } from "@/lib/extras-store";
+import { smallSize } from "@/lib/products";
 
 export { editableKeys, isEditableKey, type EditableKey } from "@/lib/shop-schema";
 
@@ -89,7 +90,7 @@ export async function saveSetting(key: EditableKey, value: unknown): Promise<Sav
   if (!check.ok) return check;
   // Persist current product prices once. Legacy aliases are derived on read.
   const saved = key === "flavors" ? mergeFlavors(value).map(f => ({ ...f,
-    sizePrices: f.sizePrices ?? { 4: f.samplerPrice ?? 5, 8: f.category === "almonds" ? 12 : 10, 16: f.bagPrice },
+    sizePrices: f.sizePrices ?? { [smallSize(f)]: f.samplerPrice ?? 5, 8: f.category === "almonds" ? 12 : 10, 16: f.bagPrice },
     bagPrice: undefined, jarPrice: undefined, samplerPrice: undefined, addIns: undefined,
   })) : value;
 

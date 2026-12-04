@@ -10,8 +10,8 @@
  */
 
 export type Unit = "oz" | "lb" | "each";
-export type SizeKey = "4" | "8" | "16";
-export const SIZE_KEYS: readonly SizeKey[] = ["4", "8", "16"];
+export type SizeKey = "3" | "4" | "8" | "16";
+export const SIZE_KEYS: readonly SizeKey[] = ["3", "4", "8", "16"];
 
 /** One thing she buys: a bag of oats, a roll of stickers, a box of bags. */
 export type Ingredient = { id: string; name: string; unit: Unit; packQty: number; packPrice: number };
@@ -33,7 +33,7 @@ export type Costs = {
 export const emptyCosts = (): Costs => ({
   ingredients: [],
   recipes: {},
-  packaging: { "4": [], "8": [], "16": [] },
+  packaging: { "3": [], "4": [], "8": [], "16": [] },
   feePercent: 2.9,
   feeFixed: 0.3,
 });
@@ -81,12 +81,12 @@ export function cleanCosts(raw: unknown): Costs {
     const r = source[slug];
     recipes[text(slug, 80)] = { yieldOz: num(r?.yieldOz, 0, 100000), lines: cleanLines(r?.lines, ids) };
   }
-  // Packaging saved before the smallest bag became 4 oz sits under "3".
-  const pack = (value.packaging ?? {}) as Partial<Record<SizeKey | "3", unknown>>;
+  // Before granola went to 4 oz, every small bag's packaging sat under "3".
+  const pack = (value.packaging ?? {}) as Partial<Record<SizeKey, unknown>>;
   return {
     ingredients,
     recipes,
-    packaging: { "4": cleanLines(pack["4"] ?? pack["3"], ids), "8": cleanLines(pack["8"], ids), "16": cleanLines(pack["16"], ids) },
+    packaging: { "3": cleanLines(pack["3"], ids), "4": cleanLines(pack["4"] ?? pack["3"], ids), "8": cleanLines(pack["8"], ids), "16": cleanLines(pack["16"], ids) },
     feePercent: num(value.feePercent, 0, 20, 2.9),
     feeFixed: num(value.feeFixed, 0, 5, 0.3),
   };
@@ -115,7 +115,7 @@ export function costPerOz(costs: Costs, slug: string): number | null {
   return batchCost(costs, slug) / recipe.yieldOz;
 }
 
-export const packagingCost = (costs: Costs, size: number): number => linesCost(costs, costs.packaging[String(size === 3 ? 4 : size) as SizeKey] ?? []);
+export const packagingCost = (costs: Costs, size: number): number => linesCost(costs, costs.packaging[String(size) as SizeKey] ?? []);
 
 export type BagCost = { ingredients: number; packaging: number; total: number };
 

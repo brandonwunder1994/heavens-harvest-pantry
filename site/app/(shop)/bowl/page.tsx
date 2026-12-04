@@ -47,7 +47,7 @@ export default function BowlPage() {
       <section className="mx-auto flex w-full max-w-[900px] flex-col gap-2 px-6 pb-16 sm:px-10">
         <div className="small-caps">Ready to order</div>
         <p className="text-[18px] leading-relaxed text-bark sm:text-[20px]">
-          Choose a 4 oz, 8 oz, or 1 lb bag, then make it your own at the table.
+          Choose a 4 oz (3 oz for nuts), 8 oz, or 1 lb bag, then make it your own at the table.
         </p>
         <Link href="/menu" className="mt-3 font-ui text-[14px] font-semibold text-sage hover:text-brown">See this week&apos;s flavors</Link>
       </section>

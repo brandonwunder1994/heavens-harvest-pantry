@@ -8,7 +8,7 @@ import { EXTRA_SIZES, type ExtraPickup, type ExtraSize } from "@/lib/extras";
 
 export type ExtraDayChoice = { date: string; label: string; afternoon: string };
 
-export type ExtraFlavorChoice = { slug: string; name: string; prices: Record<ExtraSize, number> };
+export type ExtraFlavorChoice = { slug: string; name: string; prices: Partial<Record<ExtraSize, number>> };
 type Row = { key: string; slug: string; sizeOz: ExtraSize; qty: number; price: string; claimed: number };
 
 const sizeName = (s: number) => (s === 16 ? "1 lb" : `${s} oz`);
@@ -42,8 +42,8 @@ export function ExtrasEditor({ flavors, initial, open: wasOpen, note: wasNote, d
     const first = flavors[0];
     if (!first) return;
     const usedKeys = new Set(rows.map(r => `${r.slug}:${r.sizeOz}`));
-    const free = flavors.flatMap(f => EXTRA_SIZES.map(s => ({ f, s }))).find(({ f, s }) => !usedKeys.has(`${f.slug}:${s}`)) ?? { f: first, s: 8 as ExtraSize };
-    const regular = free.f.prices[free.s];
+    const free = flavors.flatMap(f => EXTRA_SIZES.filter(s => f.prices[s] !== undefined).map(s => ({ f, s }))).find(({ f, s }) => !usedKeys.has(`${f.slug}:${s}`)) ?? { f: first, s: 8 as ExtraSize };
+    const regular = free.f.prices[free.s] ?? 0;
     setDirty(true);
     setRows(prev => [...prev, { key: `r${counter++}`, slug: free.f.slug, sizeOz: free.s, qty: 1, price: (Math.round(regular * 0.8 * 4) / 4).toFixed(2), claimed: 0 }]);
   }
@@ -101,7 +101,7 @@ export function ExtrasEditor({ flavors, initial, open: wasOpen, note: wasNote, d
               </label>
               <label className="flex flex-col gap-1.5 font-ui text-[12px] font-semibold text-muted">Bag size
                 <select className={inputClass} value={r.sizeOz} onChange={e => update(r.key, { sizeOz: Number(e.target.value) as ExtraSize })}>
-                  {EXTRA_SIZES.map(s => <option key={s} value={s}>{sizeName(s)}</option>)}
+                  {EXTRA_SIZES.filter(s => s === r.sizeOz || flavors.find(f => f.slug === r.slug)?.prices[s] !== undefined).map(s => <option key={s} value={s}>{sizeName(s)}</option>)}
                 </select>
               </label>
               <label className="flex flex-col gap-1.5 font-ui text-[12px] font-semibold text-muted">Total to sell

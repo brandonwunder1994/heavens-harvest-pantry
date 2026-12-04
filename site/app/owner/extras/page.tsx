@@ -1,3 +1,4 @@
+import { flavorSizes, sizePrice, smallSize } from "@/lib/products";
 import { redirect } from "next/navigation";
 import { CannotReach, OwnerHeading, OwnerShell } from "@/components/owner/Shell";
 import { ExtrasEditor, type ExtraFlavorChoice } from "@/components/owner/ExtrasEditor";
@@ -9,7 +10,6 @@ import { periodLabel, pickupDateLabel, weekdayOf } from "@/lib/fulfilment";
 import type { Flavor } from "@/lib/content";
 export const dynamic = "force-dynamic";
 
-const priceOf = (f: Flavor, size: 4 | 8 | 16) => f.sizePrices?.[size] ?? (size === 4 ? f.samplerPrice ?? 5 : f.bagPrice);
 
 export default async function ExtrasPage() {
   if (!(await isSignedIn())) redirect("/owner/login");
@@ -17,7 +17,7 @@ export default async function ExtrasPage() {
   // Last week's list starts fresh, so a new run never inherits old counts.
   const current = extrasStillRunning(setting) ? setting : { ...setting, open: false, items: [], pickups: [] };
   const claimed = live && extrasLive ? await extrasClaimed(current).catch(() => new Map<string, number>()) : new Map<string, number>();
-  const flavors: ExtraFlavorChoice[] = shop.flavors.map(f => ({ slug: f.slug, name: f.name, prices: { 4: priceOf(f, 4), 8: priceOf(f, 8), 16: priceOf(f, 16) } }));
+  const flavors: ExtraFlavorChoice[] = shop.flavors.map(f => ({ slug: f.slug, name: f.name, prices: Object.fromEntries(flavorSizes(f).map(s => [s, sizePrice(f, s)])) as ExtraFlavorChoice["prices"] }));
   const showing = extrasAreOpen(current);
   const liveDays = extrasPickups(current);
   const choices = extraPickupChoices();

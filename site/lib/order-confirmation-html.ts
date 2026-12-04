@@ -1,7 +1,7 @@
 import type { OrderSnapshot } from "@/lib/order-store";
 import { ADDRESS_NOTE, periodLabel, pickupDateLabel } from "@/lib/fulfilment";
 import { formatMoney } from "@/lib/cart";
-import { sizeLabel } from "@/lib/products";
+import { sizeLabel, smallSize } from "@/lib/products";
 import { packPhotoFor } from "@/lib/jars";
 
 /**
@@ -74,7 +74,7 @@ export function confirmationHtml(
       const title = gift ? "Blessing Jar" : p.flavor.name;
       const detail = gift
         ? p.flavor.name
-        : [p.line.sizeOz ? `${sizeLabel(p.line.sizeOz)} ${p.line.format === "jar" ? "jar" : "bag"}` : p.line.format === "sampler" ? "4 oz sampler bag" : p.line.format, p.line.name ? `for ${p.line.name}` : ""]
+        : [p.line.sizeOz ? `${sizeLabel(p.line.sizeOz)} ${p.line.format === "jar" ? "jar" : "bag"}` : p.line.format === "sampler" ? `${sizeLabel(smallSize(p.flavor))} sampler bag` : p.line.format, p.line.name ? `for ${p.line.name}` : ""]
             .filter(Boolean)
             .join(" · ");
       return `<tr>

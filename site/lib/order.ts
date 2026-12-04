@@ -1,7 +1,7 @@
 import type { Shop } from "@/lib/content";
 import { DELIVERY_ENABLED, THANKSGIVING, isThanksgivingPickup, pickupDate, saturdayDate, type PickupPeriod } from "@/lib/fulfilment";
 import { extrasPickupAllowed, isExtraSlug } from "@/lib/extras";
-import { BLESSING_SIZES, flavorSizes, sizeLabel, OMISSIONS, cleanOmissions, type Omission } from "@/lib/products";
+import { BLESSING_SIZES, SIZES, flavorSizes, sizeLabel, OMISSIONS, cleanOmissions, type Omission } from "@/lib/products";
 import {
   MAX_BLESSING_BAGS,
   MAX_JARS_RETURNED,
@@ -80,7 +80,7 @@ export function validateOrder(shop: Shop, input: unknown): ValidationResult {
     if (isExtraSlug(line.slug) && line.gift) errors.gifts = "Ready-now extras cannot be sent as blessing gifts.";
     const flavor = shop.flavors.find(f => f.slug === line.slug);
     if (!flavor) continue;
-    if (line.sizeOz !== undefined && ![4, 8, 16].includes(line.sizeOz)) errors.lines = "Choose a 4 oz, 8 oz, or 1 lb size.";
+    if (line.sizeOz !== undefined && !SIZES.includes(line.sizeOz)) errors.lines = "Choose one of the bag sizes on the menu.";
     if (line.sizeOz !== undefined && !flavorSizes(flavor).includes(line.sizeOz)) errors.lines = "That size is not offered for this flavor. Please choose again.";
     if (line.omissions !== undefined && (!Array.isArray(line.omissions) || line.omissions.some(o => !OMISSIONS.includes(o as Omission) || !flavor.allowedOmissions?.includes(o)))) errors.lines = "One ingredient option is no longer offered. Please choose again.";
     if (line.gift) {

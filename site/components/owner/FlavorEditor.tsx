@@ -7,11 +7,11 @@ import { Labelled, PriceInput, SaveBar, inputClass } from "@/components/owner/Sa
 import { FlavorMarkPicker } from "@/components/owner/FlavorMarks";
 import type { Flavor } from "@/lib/content";
 import { flavorMarksFor, sanitizeFlavorMarks, type FlavorMarkId } from "@/lib/flavor-marks";
-import { OMISSIONS, omissionLabel } from "@/lib/products";
+import { OMISSIONS, omissionLabel, sizePrice, smallSize } from "@/lib/products";
 import { limits } from "@/lib/shop-schema";
 
-type Row = Omit<Flavor, "bagPrice" | "jarPrice" | "samplerPrice" | "sizePrices" | "icons"> & { id: string; prices: Record<4 | 8 | 16, string>; icons: FlavorMarkId[] };
-const toRow = (f: Flavor): Row => ({ ...f, id: f.slug, prices: { 4: String(f.sizePrices?.[4] ?? f.samplerPrice ?? 5), 8: String(f.sizePrices?.[8] ?? (f.category === "almonds" ? 12 : 10)), 16: String(f.sizePrices?.[16] ?? f.bagPrice) }, icons: sanitizeFlavorMarks(f.icons) });
+type Row = Omit<Flavor, "bagPrice" | "jarPrice" | "samplerPrice" | "sizePrices" | "icons"> & { id: string; prices: Record<"small" | 8 | 16, string>; icons: FlavorMarkId[] };
+const toRow = (f: Flavor): Row => ({ ...f, id: f.slug, prices: { small: String(sizePrice(f, smallSize(f))), 8: String(f.sizePrices?.[8] ?? (f.category === "almonds" ? 12 : 10)), 16: String(f.sizePrices?.[16] ?? f.bagPrice) }, icons: sanitizeFlavorMarks(f.icons) });
 export function FlavorEditor({ flavors }: { flavors: Flavor[] }) {
   const base = useId();
   const [rows, setRows] = useState<Row[]>(() => flavors.map(toRow));
@@ -22,14 +22,14 @@ export function FlavorEditor({ flavors }: { flavors: Flavor[] }) {
   const [state, action] = useActionState(saveBlock, idle);
   const settled = useCallback(() => setDirty(false), []);
   function update(id: string, patch: Partial<Row>) { setDirty(true); setRows(prev => prev.map(row => row.id === id ? { ...row, ...patch } : row)); }
-  const payload = rows.map(row => ({ slug: row.slug || row.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), name: row.name, blurb: row.blurb, ingredients: row.ingredients, allergens: row.allergens, sizePrices: Object.fromEntries(Object.entries(row.prices).map(([size, price]) => [size, price.trim() === "" ? "" : Number(price)])), icons: row.icons, allowedOmissions: row.allowedOmissions ?? [], requiresCooling: row.requiresCooling ?? false, category: row.category ?? "granola", soldOut: !!row.soldOut, backOn: row.soldOut ? row.backOn : "" }));
+  const payload = rows.map(row => ({ slug: row.slug || row.name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""), name: row.name, blurb: row.blurb, ingredients: row.ingredients, allergens: row.allergens, sizePrices: Object.fromEntries(Object.entries(row.prices).map(([size, price]) => [size === "small" ? smallSize(row) : size, price.trim() === "" ? "" : Number(price)])), icons: row.icons, allowedOmissions: row.allowedOmissions ?? [], requiresCooling: row.requiresCooling ?? false, category: row.category ?? "granola", soldOut: !!row.soldOut, backOn: row.soldOut ? row.backOn : "" }));
   return <form action={action} className="flex flex-col gap-4">
     <input type="hidden" name="key" value="flavors" /><input type="hidden" name="value" value={JSON.stringify(payload)} />
     <p className="owner-muted">Prices are before tax. Change the sizes or availability here; open Edit for recipes and label artwork.</p>
     <div>{rows.map(row => <section key={row.id} className="owner-product" aria-label={row.name || "New product"}>
       <div className="owner-product-row">
         <div className="owner-product-name"><h2 className="font-semibold text-[15px]">{row.name || "New product"}</h2><p className="owner-muted mt-1 text-[12px]">{row.category === "almonds" ? "Candied nuts" : "Granola"}{row.requiresCooling ? " · Refrigerated pickup" : ""}</p></div>
-        {([4, 8, 16] as const).map(size => <Labelled key={size} label={size === 16 ? "1 lb" : `${size} oz`}><PriceInput value={row.prices[size]} onChange={price => update(row.id, { prices: { ...row.prices, [size]: price } })} /></Labelled>)}
+        {(["small", 8, 16] as const).map(size => <Labelled key={size} label={size === 16 ? "1 lb" : `${size === "small" ? smallSize(row) : size} oz`}><PriceInput value={row.prices[size]} onChange={price => update(row.id, { prices: { ...row.prices, [size]: price } })} /></Labelled>)}
         <label className="owner-product-availability flex min-h-11 items-center gap-2"><input type="checkbox" checked={!row.soldOut} onChange={e => update(row.id, { soldOut: !e.target.checked })} className="h-4 w-4 accent-[#5b3d1e]" />Available</label>
         <button type="button" aria-expanded={editing === row.id} aria-controls={`product-${row.id}`} className="owner-link min-h-11" onClick={() => setEditing(editing === row.id ? null : row.id)}>{editing === row.id ? "Close" : "Edit"}</button>
       </div>
@@ -45,7 +45,7 @@ export function FlavorEditor({ flavors }: { flavors: Flavor[] }) {
         <div className="border-t border-rule pt-4">{removing === row.id ? <div className="flex flex-wrap items-center gap-4"><p>Remove {row.name || "this product"} from the menu? Paid orders stay intact.</p><button type="button" className="owner-link min-h-11" onClick={() => { setRows(prev => prev.filter(r => r.id !== row.id)); setDirty(true); setEditing(null); setRemoving(null); }}>Yes, remove</button><button type="button" className="owner-link min-h-11" onClick={() => setRemoving(null)}>Keep product</button></div> : <button type="button" className="owner-link min-h-11" onClick={() => setRemoving(row.id)}>Remove product</button>}</div>
       </div>}
     </section>)}</div>
-    <div className="flex flex-wrap items-center gap-4"><button type="button" className="stamp stamp-light" onClick={() => { const id = `${base}-new-${added}`; setRows(prev => [...prev, { id, slug: "", name: "", blurb: "", ingredients: "", allergens: "", prices: { 4: "5", 8: "10", 16: "16" }, icons: [], soldOut: false, category: "granola", allowedOmissions: [], requiresCooling: false }]); setAdded(n => n + 1); setEditing(id); setDirty(true); }}>Add product</button><p className="owner-muted text-[12px]">Taking a week off? Clear Available to mark a product sold out.</p></div>
+    <div className="flex flex-wrap items-center gap-4"><button type="button" className="stamp stamp-light" onClick={() => { const id = `${base}-new-${added}`; setRows(prev => [...prev, { id, slug: "", name: "", blurb: "", ingredients: "", allergens: "", prices: { small: "5", 8: "10", 16: "16" }, icons: [], soldOut: false, category: "granola", allowedOmissions: [], requiresCooling: false }]); setAdded(n => n + 1); setEditing(id); setDirty(true); }}>Add product</button><p className="owner-muted text-[12px]">Taking a week off? Clear Available to mark a product sold out.</p></div>
     <SaveBar state={state} label="Save products & prices" dirty={dirty} onSaved={settled} />
   </form>;
 }

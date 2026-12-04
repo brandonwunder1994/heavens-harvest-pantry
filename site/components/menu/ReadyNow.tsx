@@ -28,7 +28,7 @@ export function ReadyNow() {
 
         <ul className="divide-y divide-sand">
           {extras.items.map(item => {
-            const line: CartLine = { slug: item.key, format: item.sizeOz === 4 ? "sampler" : "bag", sizeOz: item.sizeOz, qty: 1 };
+            const line: CartLine = { slug: item.key, format: item.sizeOz <= 4 ? "sampler" : "bag", sizeOz: item.sizeOz, qty: 1 };
             const inBasket = cart.ready ? (cart.lines.find(l => lineKey(l) === lineKey(line))?.qty ?? 0) : 0;
             const gone = item.remaining <= 0;
             return (
