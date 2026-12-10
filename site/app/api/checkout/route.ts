@@ -5,7 +5,7 @@ import { getStripe, paymentsConfigured } from "@/lib/stripe";
 import { validateOrder } from "@/lib/order";
 import { checkoutSessionParams } from "@/lib/checkout-session";
 import { checkoutTaxConfiguration } from "@/lib/checkout-tax";
-import { readShop } from "@/lib/settings";
+import { readPublicShop } from "@/lib/settings";
 import { siteUrl } from "@/lib/site-url";
 import { ordersArePaused, ORDERS_PAUSED_MESSAGE } from "@/lib/fulfilment";
 import { getStoredOrder, reserveOrder, attachSession, privatePickup, reconcileOpenOrders, releaseExpired } from "@/lib/order-store";
@@ -36,7 +36,7 @@ export async function POST(request: Request) {
     if(!stored) {
       const ready=await sql()`select value from settings where key='bakeCapacityReady'`;
       if(ready[0]?.value!==true)return reply({error:"capacity_setup_pending",message:"We are checking the bake list. Please try again shortly."},503);
-      const {shop,live}=await readShop();
+      const {shop,live}=await readPublicShop();
       if(!live) return reply({error:"menu_unavailable",message:"The current menu could not load. Please try again shortly."},503);
       const result=validateOrder(shop,body);
       if(!result.ok) return reply({error:"invalid",errors:result.errors},422);

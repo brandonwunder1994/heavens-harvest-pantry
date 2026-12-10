@@ -2,7 +2,7 @@ import "server-only";
 import { cache } from "react";
 import { defaultShop, type Shop, type Verse } from "@/lib/content";
 import { databaseReady, sql } from "@/lib/db";
-import { checkBlock, mergeShop, mergeVerse, mergeFlavors, type EditableKey } from "@/lib/shop-schema";
+import { checkBlock, mergeShop, mergeVerse, mergeFlavors, publicShop, type EditableKey } from "@/lib/shop-schema";
 import { weeklyVerse } from "@/lib/verses";
 import { guideSample } from "@/lib/handoff-sample";
 import { cleanExtras, liveExtras } from "@/lib/extras";
@@ -59,7 +59,13 @@ export const readShop = cache(async function readShop(): Promise<ShopRead> {
 
 /** For customer-facing pages, which want a shop whatever happened. */
 export async function getShop(): Promise<Shop> {
-  return (await readShop()).shop;
+  return publicShop((await readShop()).shop);
+}
+
+/** For the order and review doors: the customer's menu, and whether it truly loaded. */
+export async function readPublicShop(): Promise<ShopRead> {
+  const { shop, live } = await readShop();
+  return { shop: publicShop(shop), live };
 }
 
 export type SaveOutcome = { ok: true } | { ok: false; problem: string };

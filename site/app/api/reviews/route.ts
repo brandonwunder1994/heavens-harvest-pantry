@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { databaseReady } from "@/lib/db";
 import { checkReview } from "@/lib/reviews";
 import { addReview } from "@/lib/reviews-source";
-import { readShop } from "@/lib/settings";
+import { readPublicShop } from "@/lib/settings";
 
 /**
  * A customer sending a review. It is checked here, saved unapproved, and does
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
   // If her flavor list could not be read, the one the customer picked would be
   // measured against the built-in samples and quietly dropped. Better to ask
   // them to try again in a moment than to lose it.
-  const { shop, live } = await readShop();
+  const { shop, live } = await readPublicShop();
   if (databaseReady && !live) {
     return NextResponse.json(
       { error: "save_failed", message: "It did not go through. Please try again in a moment." },

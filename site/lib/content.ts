@@ -61,6 +61,8 @@ export type Flavor = {
   samplerPrice?: number;
   soldOut?: boolean;
   backOn?: string;
+  /** Not on the menu yet. Only she sees it, on her own pages, until she shows it. */
+  hidden?: boolean;
   /**
    * What goes in it besides the oats, as she would say it: "almonds, honey".
    *

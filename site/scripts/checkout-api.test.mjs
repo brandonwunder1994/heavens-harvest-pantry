@@ -11,7 +11,7 @@ const modules = {
   "server-only": "export {};",
   "next/server": "export const NextResponse={json:(body,init)=>new Response(JSON.stringify(body),{...init,headers:{'Content-Type':'application/json',...init?.headers}})};",
   "@/lib/stripe": "export const getStripe=()=>globalThis.__launchCheckout.stripe; export const paymentsConfigured=()=>globalThis.__launchCheckout.configured;",
-  "@/lib/settings": "export const readShop=async()=>({shop:globalThis.__launchCheckout.shop,live:globalThis.__launchCheckout.live});",
+  "@/lib/settings": "export const readShop=async()=>({shop:globalThis.__launchCheckout.shop,live:globalThis.__launchCheckout.live});export const readPublicShop=readShop;",
   "@/lib/db": "export const sql=()=>async()=>[{value:globalThis.__launchCheckout.capacityReady}];",
   "@/lib/order-store": `export const getStoredOrder=async()=>globalThis.__launchCheckout.stored;
     export const privatePickup=async()=>({address:globalThis.__launchCheckout.address});

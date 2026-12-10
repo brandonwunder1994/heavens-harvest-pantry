@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createHash } from "node:crypto";
 import { mockRun, sameOrigin, uuid } from "@/lib/mock-auth";
 import { validateOrder } from "@/lib/order";
-import { readShop } from "@/lib/settings";
+import { readPublicShop } from "@/lib/settings";
 import { mockOrder, reserveMock } from "@/lib/mock-store";
 import { completeSimulatedOrder, expireSimulatedOrders } from "@/lib/mock-simulation-store";
 import { isSimulatedSnapshot, simulatedPaymentView, simulatedReceiptUrl, simulatedTax } from "@/lib/mock-simulation";
@@ -37,7 +37,7 @@ export async function POST(request: Request) {
     if (row?.status === "paid") return reply({ confirmationUrl: simulatedReceiptUrl(row.id) });
     if (row?.status === "released") return reply({ error: "session_expired", message: "Your practice payment expired. Continue again to start a new payment." }, 409);
     if (!row) {
-      const { shop, live } = await readShop();
+      const { shop, live } = await readPublicShop();
       if (!live) return reply({ error: "menu_unavailable", message: "The current menu could not load. Try again." }, 503);
       const result = validateOrder(shop, input);
       if (!result.ok) return reply({ error: "invalid", errors: result.errors }, 422);

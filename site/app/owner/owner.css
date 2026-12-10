@@ -40,7 +40,7 @@
 .owner-capacity span { color: #6b5a42; font-size: 12px; }
 .owner-workgrid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; align-items: start; }
 .owner-product { border-bottom: 1px solid #d8cfbf; padding: 18px 0; }
-.owner-product-row { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(3, minmax(85px, .7fr)) minmax(110px, .8fr) 60px; gap: 14px; align-items: end; }
+.owner-product-row { display: grid; grid-template-columns: minmax(160px, 2fr) repeat(3, minmax(85px, .7fr)) minmax(100px, .7fr) minmax(120px, .8fr) 60px; gap: 14px; align-items: end; }
 .owner-product-row input { min-width: 0; }
 .owner-product-detail { margin-top: 20px; padding: 22px; background: #f3eee3; display: grid; gap: 18px; }
 .owner-product-detail textarea { min-height: 90px; }

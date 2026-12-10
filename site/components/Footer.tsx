@@ -47,6 +47,7 @@ export function Footer({ shop, practice = false }: { shop: Shop; practice?: bool
               <div className="small-caps">Find us</div>
               <span>{PICKUP_LABEL}</span>
               <Link href="/pickup" className="text-sage hover:text-brown">Pickup details</Link>
+              <Link href="/contact" className="text-sage hover:text-brown">Contact us</Link>
               {filled(business.phone) ? <span>Text · {filled(business.phone)}</span> : null}
             </div>
 

@@ -21,7 +21,7 @@ try {
    'server-only':'export {};',
    '@/lib/db':'export const sql=()=>globalThis.__simSql();',
    '@/lib/mock-auth':'export const mockRun=async()=>globalThis.__simRun;export const uuid=x=>typeof x==="string"&&/^[a-f0-9-]{36}$/i.test(x);export const sameOrigin=r=>r.headers.get("origin")===new URL(r.url).origin;',
-   '@/lib/settings':'export const readShop=async()=>({shop:globalThis.__simShop,live:true});',
+   '@/lib/settings':'export const readShop=async()=>({shop:globalThis.__simShop,live:true});export const readPublicShop=readShop;',
    '@/lib/mock-stripe':'export const getMockStripe=()=>{throw new Error("Stripe must never be called by simulation")};',
    '@/lib/mailer':'export const sendMail=()=>{throw new Error("Simulation must never send email")};',
    '@/lib/order-store':'export const privatePickup=async()=>({address:"Sample private place",contact:""});',

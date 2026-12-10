@@ -5,7 +5,7 @@ import { getMockStripe, mockPaymentsReady, mockTaxConfiguration } from "@/lib/mo
 import { isMockSession } from "@/lib/mock-policy";
 import { validateOrder } from "@/lib/order";
 import { checkoutSessionParams } from "@/lib/checkout-session";
-import { readShop } from "@/lib/settings";
+import { readPublicShop } from "@/lib/settings";
 import { privatePickup } from "@/lib/order-store";
 import { mockOrder, reserveMock, attachMock, reconcileMock, releaseMock } from "@/lib/mock-store";
 import { siteUrl } from "@/lib/site-url";
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     if (row?.status==="paid") return reply({confirmationUrl:`/mockorder/order/thank-you?session_id=${row.stripe_session}`});
     if (row?.status==="released") return reply({error:"session_expired",message:"Your practice payment expired. Start payment again."},409);
     if (!row) {
-      const {shop,live}=await readShop(); if (!live) return reply({error:"menu_unavailable",message:"The current menu could not load. Try again shortly."},503);
+      const {shop,live}=await readPublicShop(); if (!live) return reply({error:"menu_unavailable",message:"The current menu could not load. Try again shortly."},503);
       const result=validateOrder(shop,body); if (!result.ok) return reply({error:"invalid",errors:result.errors},422);
       const {order,totals}=result;
       if (Number(body.expectedTotalCents)!==totals.totalCents) return reply({error:"price_changed",message:"Prices changed. Review your order before continuing."},409);

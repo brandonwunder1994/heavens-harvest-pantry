@@ -15,6 +15,7 @@ const JAR_BY_SLUG: Record<string, string> = {
   "dark-chocolate-sea-salt": "/jars/chocolate-coconut-cashew.png",
   "cinnamon-apple": "/jars/vanilla-blueberry-almond.png",
   "chocolate-chip-coconut-cashew": "/jars/chocolate-coconut-cashew.png",
+  "chocolate-chip": "/jars/chocolate-coconut-cashew.png",
   c: "/jars/candied-almonds.png",
 };
 
@@ -64,6 +65,7 @@ const BAG_BY_SLUG: Record<string, string> = {
   "dark-chocolate-sea-salt": "/bags/chocolate-coconut-cashew.png",
   "dark-chocolate-coconut-cashew": "/bags/chocolate-coconut-cashew.png",
   "chocolate-chip-coconut-cashew": "/bags/chocolate-coconut-cashew.png",
+  "chocolate-chip": "/bags/chocolate-coconut-cashew.png",
   "cinnamon-apple": "/bags/vanilla-blueberry-almond.png",
   "vanilla-blueberry-almond": "/bags/vanilla-blueberry-almond.png",
   "candied-almonds": "/bags/candied-almonds.png",

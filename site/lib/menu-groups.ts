@@ -2,21 +2,13 @@ import type { Flavor } from "@/lib/content";
 import { NUT_ORDER, isNut } from "@/lib/products";
 
 /**
- * The menu shows one "Chocolate Coconut Cashew" and lets a customer pick dark
- * or semi-sweet inside it. Behind the scenes they stay two flavors, so orders,
- * bag labels, kitchen counts and costs keep working exactly as before.
+ * Flavors that share one menu entry, with a style to pick inside it. Behind the
+ * scenes they stay separate flavors, so orders, bag labels, kitchen counts and
+ * costs keep working. None are grouped today: the semi-sweet coconut cashew
+ * that shared an entry with the dark one is no longer sold.
  */
-const GROUPS = [
-  {
-    slug: "chocolate-coconut-cashew",
-    name: "Chocolate Coconut Cashew Granola",
-    blurb: "Toasted coconut and crunchy cashews in your choice of dark or semi-sweet chocolate. The decadent one.",
-    members: [
-      { slug: "dark-chocolate-sea-salt", label: "Dark chocolate" },
-      { slug: "chocolate-chip-coconut-cashew", label: "Semi-sweet chocolate" },
-    ],
-  },
-] as const;
+type Group = { slug: string; name: string; blurb: string; members: { slug: string; label: string }[] };
+const GROUPS: Group[] = [];
 
 /** What the customer sees on the menu: variants folded into one entry. */
 export function menuFlavors(flavors: Flavor[]): Flavor[] {

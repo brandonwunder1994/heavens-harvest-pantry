@@ -59,8 +59,27 @@ test('label weights are purchased food weights',()=>{
  assert.match(netWeight(4),/4 oz \(113 g\)/);assert.match(netWeight(3),/3 oz \(85 g\)/);assert.match(netWeight(8),/8 oz \(227 g\)/);assert.match(netWeight(16),/16 oz \(454 g\)/);
 });
 test('chocolate recipes retain cocoa powder and cashew disclosure',()=>{
- for(const f of defaultShop.flavors.filter(f=>f.requiresCooling)){assert.match(f.ingredients,/Cocoa Powder/i);assert.match(f.allergens,/cashew/i);}
- assert.match(defaultShop.flavors[2].ingredients,/organic cane sugar, organic cacao mass, cocoa liquor, and organic cocoa butter/);
+ for(const f of defaultShop.flavors.filter(f=>f.requiresCooling&&/cashew/i.test(f.name))){assert.match(f.ingredients,/Cocoa Powder/i);assert.match(f.allergens,/cashew/i);}
+});
+
+test('the semi-sweet coconut cashew is gone, and the new chocolate chip waits off the menu until she shows it',async()=>{
+ const {mergeFlavors,publicShop,checkBlock}=await import('../lib/shop-schema.ts');
+ assert.equal(defaultShop.flavors.some(f=>f.slug==='chocolate-chip-coconut-cashew'),false);
+ assert.equal(publicShop(defaultShop).flavors.some(f=>f.slug==='chocolate-chip'),false);
+ assert.equal(defaultShop.flavors.find(f=>f.slug==='chocolate-chip').hidden,true);
+ // Her saved menu still lists the old one, at her own prices.
+ const saved=[{slug:'maple-pecan',name:'Apple Maple Pecan Granola',sizePrices:{4:5,8:10,16:16}},{slug:'dark-chocolate-sea-salt',name:'Dark Chocolate Coconut Cashew Granola',sizePrices:{4:5,8:10,16:16}},{slug:'chocolate-chip-coconut-cashew',name:'Chocolate Chip Coconut Cashew Granola',sizePrices:{4:6,8:11,16:18},allergens:'Cashews.'}];
+ const merged=mergeFlavors(saved);
+ assert.deepEqual(merged.map(f=>f.slug),['maple-pecan','dark-chocolate-sea-salt','chocolate-chip']);
+ const next=merged[2];
+ assert.equal(next.name,'Chocolate Chip Granola');assert.equal(next.hidden,true);assert.deepEqual(next.sizePrices,{4:6,8:11,16:18});assert.doesNotMatch(next.allergens,/cashew/i);
+ assert.deepEqual(publicShop({...defaultShop,flavors:merged}).flavors.map(f=>f.slug),['maple-pecan','dark-chocolate-sea-salt']);
+ // She shows it and saves: it stays shown, and the old one never comes back.
+ const shown=mergeFlavors(merged.map(f=>({...f,hidden:false})));
+ assert.equal(shown.some(f=>f.hidden),false);assert.equal(publicShop({...defaultShop,flavors:shown}).flavors.length,3);
+ assert.equal(mergeFlavors([...shown,saved[2]]).length,3);
+ assert.equal(checkBlock('flavors',merged.map(f=>({...f,hidden:true}))).ok,false);
+ assert.equal(checkBlock('flavors',merged).ok,true);
 });
 
 test('candied nuts sold in 8 oz and 1 lb only: a 4 oz bag is dropped from the basket',()=>{

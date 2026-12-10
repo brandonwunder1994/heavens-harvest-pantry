@@ -14,7 +14,7 @@ import {
   type Verse,
 } from "@/lib/content";
 import { sanitizeFlavorMarks } from "@/lib/flavor-marks";
-import { cleanOmissions, isSmall, smallSize } from "@/lib/products";
+import { cleanOmissions, isSmall, smallSize, NEW_CHOCOLATE_CHIP, RETIRED_CHOCOLATE_CHIP } from "@/lib/products";
 
 /**
  * Reading her saved settings back, and checking what she is about to save.
@@ -116,8 +116,16 @@ export function mergeFlavors(value: unknown): Flavor[] {
   const seen = new Set<string>();
   const cleaned: Flavor[] = [];
 
-  for (const raw of value) {
-    const f = asObject(raw);
+  const hasNew = value.some(raw => asObject(raw).slug === NEW_CHOCOLATE_CHIP);
+  for (const saved of value) {
+    let f = asObject(saved);
+    // The retired semi-sweet coconut cashew gives its place, and her prices, to
+    // the new chocolate chip, which waits off the menu until she shows it.
+    if (f.slug === RETIRED_CHOCOLATE_CHIP) {
+      const next = defaultShop.flavors.find(d => d.slug === NEW_CHOCOLATE_CHIP);
+      if (hasNew || !next) continue;
+      f = { ...next, bagPrice: undefined, jarPrice: undefined, samplerPrice: undefined, ...(f.sizePrices ? { sizePrices: f.sizePrices } : { bagPrice: next.bagPrice, jarPrice: next.jarPrice, samplerPrice: next.samplerPrice }) };
+    }
     const name = text(f.name, "", limits.name).trim();
     const slug = (text(f.slug, "", limits.name).trim() || slugify(name)).slice(0, limits.name);
     // A flavor with no name, or one sharing another's web address, cannot be
@@ -145,11 +153,17 @@ export function mergeFlavors(value: unknown): Flavor[] {
       soldOut,
       backOn: soldOut ? text(f.backOn, "", limits.day) || undefined : undefined,
       ...(icons.length ? { icons } : {}),
+      ...(f.hidden === true ? { hidden: true } : {}),
     });
   }
 
   // An empty list would leave nothing to sell, which is never what she meant.
   return cleaned.length > 0 ? cleaned : defaultShop.flavors;
+}
+
+/** The shop as a customer may see and buy from it: nothing she is still keeping off the menu. */
+export function publicShop(shop: Shop): Shop {
+  return shop.flavors.some(f => f.hidden) ? { ...shop, flavors: shop.flavors.filter(f => !f.hidden) } : shop;
 }
 
 export function mergeDelivery(value: unknown): Delivery {
@@ -322,6 +336,9 @@ export function checkBlock(key: EditableKey, value: unknown): Check {
 function checkFlavors(value: unknown): Check {
   if (!Array.isArray(value) || value.length === 0) {
     return bad("That would leave nothing on the menu. Tick sold out instead of removing your last flavor.");
+  }
+  if (value.every(raw => asObject(raw).hidden === true)) {
+    return bad("That would leave nothing on the menu. Keep at least one product showing.");
   }
 
   const seen = new Set<string>();
