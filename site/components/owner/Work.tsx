@@ -3,7 +3,7 @@ import type { OrdersResult } from "@/lib/orders-source";
 import type { Order } from "@/lib/orders";
 import { formatCentsExact } from "@/lib/orders";
 import { bakeFor, itemDescription, pounds, pickupWaiting } from "@/lib/owner-dashboard";
-import { periodLabel, pickupDateLabel, saturdayDate, storageMessage } from "@/lib/fulfilment";
+import { periodLabel, pickupDateLabel, pickupDaysFor, saturdayDate, storageMessage } from "@/lib/fulfilment";
 import { OrderEditor } from "@/components/owner/OrderEditor";
 import { OrderAction } from "@/components/owner/OrderAction";
 import { DeliveredToggle } from "@/components/owner/DeliveredToggle";
@@ -28,7 +28,7 @@ export function OrderCard({ order: o, giftsOnly = false, pickupsOnly = false }: 
     {!giftsOnly && o.note && <p className="mt-3">Note: {o.note}</p>}
     {!giftsOnly && o.ownerNote && <p className="mt-3 border-l-[3px] border-gold pl-3">Your note: {o.ownerNote}</p>}
     {!giftsOnly && !!o.ownerLog?.length && <ul className="mt-2 owner-muted text-[12px]">{o.ownerLog.map((line, n) => <li key={n}>{line}</li>)}</ul>}
-    {!giftsOnly && o.storedId && (() => { const bake = bakeFor(o); const ok = /^\d{4}-\d{2}-\d{2}$/.test(bake); return <OrderEditor orderId={o.storedId} days={ok ? [...new Set([...(/^\d{4}-\d{2}-\d{2}$/.test(o.runDate) ? [o.runDate] : []), bake, saturdayDate(bake)])].sort().map(d => ({ value: d, label: pickupDateLabel(d) })) : []} runDate={o.runDate} pickupPeriod={o.pickupPeriod ?? "morning"} ownerNote={o.ownerNote ?? ""} canMovePickup={ok && o.items.some(i => !i.gift)} />; })()}{!giftsOnly && o.prayer && <details className="mt-3"><summary className="owner-link cursor-pointer">Private prayer request</summary><p className="mt-2">{o.prayer}</p></details>}
+    {!giftsOnly && o.storedId && (() => { const bake = bakeFor(o); const ok = /^\d{4}-\d{2}-\d{2}$/.test(bake); return <OrderEditor orderId={o.storedId} days={ok ? [...new Set([...(/^\d{4}-\d{2}-\d{2}$/.test(o.runDate) ? [o.runDate] : []), ...pickupDaysFor(bake)])].sort().map(d => ({ value: d, label: pickupDateLabel(d) })) : []} runDate={o.runDate} pickupPeriod={o.pickupPeriod ?? "morning"} ownerNote={o.ownerNote ?? ""} canMovePickup={ok && o.items.some(i => !i.gift)} />; })()}{!giftsOnly && o.prayer && <details className="mt-3"><summary className="owner-link cursor-pointer">Private prayer request</summary><p className="mt-2">{o.prayer}</p></details>}
     {!giftsOnly && <EmailStatus order={o} />}<p className="mt-3 break-all text-[11px] owner-muted">Receipt {o.id}</p>
   </article>;
 }

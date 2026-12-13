@@ -3,7 +3,7 @@ import { OwnerHeading, OwnerShell } from "@/components/owner/Shell";
 import { CapacitySummary, OrderCard, OrderReadWarning } from "@/components/owner/Work";
 import { ownerOrders } from "@/lib/owner-data";
 import { capacity } from "@/lib/order-store";
-import { periodLabel, pickupDate, pickupDateLabel, saturdayDate, weekdayOf } from "@/lib/fulfilment";
+import { periodLabel, pickupDate, pickupDateLabel, pickupDaysFor, saturdayDate, weekdayOf } from "@/lib/fulfilment";
 import { bakeFor, itemDescription, itemOz, pounds } from "@/lib/owner-dashboard";
 import { ownerInputClass as inputClass } from "@/lib/owner-ui";
 export const dynamic = "force-dynamic";
@@ -24,7 +24,7 @@ export default async function FulfilmentPage({ searchParams }: { searchParams: P
     <section className="owner-panel"><h2>{pickupDateLabel(bake)}</h2><CapacitySummary space={space} /></section>
     <nav className="owner-tabs" aria-label="Fulfillment view">{[["bake", "Bake list"], ["pickups", "Pickups"], ["gifts", "Blessing gifts"]].map(([key, label]) => <Link key={key} aria-current={view === key ? "page" : undefined} href={`/owner/fulfilment?bake=${bake}&view=${key}`}>{label}</Link>)}</nav>
     {result.status === "ok" && view === "bake" && <section><h2 className="owner-section-title">Combined production list</h2><p className="owner-muted mt-1">Includes paid pickup orders and gifts, including those already completed.</p>{grouped.size ? <table className="owner-table mt-3"><thead><tr><th>Product & recipe</th><th>Units</th><th>Weight</th></tr></thead><tbody>{[...grouped].map(([label, row]) => <tr key={label}><td>{label}</td><td>{row.qty}</td><td className="whitespace-nowrap tabular-nums">{pounds(row.oz)} lb</td></tr>)}</tbody></table> : <p className="owner-empty">No paid items for this bake yet. Checkout holds stay out of the production list.</p>}</section>}
-    {result.status === "ok" && view === "pickups" && [...new Set([...batch.map(o => o.runDate).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)), bake, saturdayDate(bake)])].sort().flatMap(date => ["morning", "afternoon"].map(period => {
+    {result.status === "ok" && view === "pickups" && [...new Set([...batch.map(o => o.runDate).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)), ...pickupDaysFor(bake)])].sort().flatMap(date => ["morning", "afternoon"].map(period => {
       const group = batch.filter(o => o.runDate === date && (o.pickupPeriod ?? "morning") === period && o.items.some(i => !i.gift));
       const items = group.flatMap(o => o.items.filter(i => !i.gift));
       const chocolate = items.filter(i => i.requiresCooling);

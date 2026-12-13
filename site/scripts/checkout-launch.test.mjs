@@ -29,7 +29,7 @@ test("the Tuesday cutoff is Arizona time and moves pickup forward a week", () =>
   assert.equal(pickupDate(Date.parse("2026-10-17T12:00:00-07:00")), "2026-10-23");
 });
 test("pickup rolls across year boundaries without using the server timezone", () => {
-  assert.equal(pickupDate(Date.parse("2026-12-30T07:00:00Z")), "2027-01-08");
+  assert.equal(pickupDate(Date.parse("2027-12-30T07:00:00Z")), "2028-01-07");
 });
 
 function validated(overrides = {}) {

@@ -8,7 +8,7 @@ import { TurnTheJar } from "@/components/menu/TurnTheJar";
 import { getShop } from "@/lib/settings";
 import { menuFlavors } from "@/lib/menu-groups";
 import { ReadyNow } from "@/components/menu/ReadyNow";
-import { PICKUP_LABEL, nextPickups } from "@/lib/fulfilment";
+import { PICKUP_LABEL, nextPickups, ordersArePaused, ordersPausedMessage } from "@/lib/fulfilment";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/menu" },
@@ -32,7 +32,7 @@ export default async function MenuPage() {
         <HeartSeal size={38} />
         <h1 className="display m-0 text-[46px] sm:text-[64px] lg:text-[76px]">This week&apos;s menu</h1>
         <p className="text-[19px] italic text-sage sm:text-[22px]">
-          {flavors.filter((f) => !f.soldOut).length} on the tray. Ordering is open. Next pickups: {nextPickups()}.
+          {flavors.filter((f) => !f.soldOut).length} on the tray. {ordersArePaused() ? ordersPausedMessage() : <>Ordering is open. Next pickups: {nextPickups()}.</>}
         </p>
         <div className="mt-2 flex flex-wrap justify-center gap-2.5 font-ui text-[12px] font-semibold text-sage-deep">
           <span className="border border-hedge bg-moss px-3 py-2">{PICKUP_LABEL}</span>

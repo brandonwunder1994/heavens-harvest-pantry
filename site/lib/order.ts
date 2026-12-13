@@ -1,5 +1,5 @@
 import type { Shop } from "@/lib/content";
-import { DELIVERY_ENABLED, THANKSGIVING, isThanksgivingPickup, pickupDate, saturdayDate, type PickupPeriod } from "@/lib/fulfilment";
+import { DELIVERY_ENABLED, pickupDate, pickupOptions, type PickupPeriod } from "@/lib/fulfilment";
 import { extrasPickupAllowed, isExtraSlug } from "@/lib/extras";
 import { BLESSING_SIZES, SIZES, flavorSizes, sizeLabel, OMISSIONS, cleanOmissions, type Omission } from "@/lib/products";
 import {
@@ -112,16 +112,16 @@ export function validateOrder(shop: Shop, input: unknown): ValidationResult {
   const extraLines = totals.lines.filter(p => isExtraSlug(p.line.slug)).length;
   if (extraLines > 0 && extraLines < totals.lines.length) errors.lines = "Ready-now extras are checked out on their own. Finish this order, then order the rest for the next bake.";
   const extrasOnly = extraLines > 0 && extraLines === totals.lines.length && !!shop.extras?.weekend;
-  // Until Thanksgiving orders close, Monday or Tuesday can be picked even
-  // before the usual cutoff has passed, so the bake follows the chosen day.
-  const thanksgiving = !extrasOnly && Date.now() < THANKSGIVING.closesAt && isThanksgivingPickup(runDate);
-  const bakeId = extrasOnly ? shop.extras!.weekend : thanksgiving ? THANKSGIVING.first : pickupDate();
+  // More than one bake can be open at once (the holidays), so the bake
+  // follows the pickup day and half-day chosen.
+  const chosen = pickupOptions().find(o => o.date === runDate && o.period === rawDetails.pickupPeriod);
+  const bakeId = extrasOnly ? shop.extras!.weekend : chosen?.bake ?? pickupDate();
   const hasPickup = totals.lines.some(p => !p.line.gift);
   if (hasPickup && rawDetails.pickupPeriod !== "morning" && rawDetails.pickupPeriod !== "afternoon") errors.pickupPeriod = "Choose morning or afternoon pickup.";
   // Extras are picked up only on the days and half-days she offered for them.
   if (hasPickup && extrasOnly) {
     if (!errors.pickupPeriod && !extrasPickupAllowed(shop.extras!.pickups ?? [], runDate, rawDetails.pickupPeriod)) errors.runDate = "Choose one of the pickup times shown.";
-  } else if (hasPickup && runDate !== bakeId && runDate !== saturdayDate(bakeId)) errors.runDate = "Choose one of the pickup days shown.";
+  } else if (hasPickup && !errors.pickupPeriod && !chosen) errors.runDate = "Choose one of the pickup days shown.";
   const matched = shop.delivery.runs.findIndex((r) => r.area === runArea && r.nextDate === runDate);
   if (method === "delivery" && matched < 0) {
     errors.runIndex = runArea

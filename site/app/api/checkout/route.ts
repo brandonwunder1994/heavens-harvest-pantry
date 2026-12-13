@@ -7,7 +7,7 @@ import { checkoutSessionParams } from "@/lib/checkout-session";
 import { checkoutTaxConfiguration } from "@/lib/checkout-tax";
 import { readPublicShop } from "@/lib/settings";
 import { siteUrl } from "@/lib/site-url";
-import { ordersArePaused, ORDERS_PAUSED_MESSAGE } from "@/lib/fulfilment";
+import { ordersArePaused, ordersPausedMessage } from "@/lib/fulfilment";
 import { getStoredOrder, reserveOrder, attachSession, privatePickup, reconcileOpenOrders, releaseExpired } from "@/lib/order-store";
 import { sql } from "@/lib/db";
 import { cleanExtras } from "@/lib/extras";
@@ -16,7 +16,7 @@ import { extrasWithinStock } from "@/lib/extras-store";
 const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(request: Request) {
   try { if(new URL(request.headers.get("referer") || request.url).pathname.startsWith("/mock")) return reply({error:"practice_route_required"},400); } catch { return reply({error:"bad_request"},400); }
-  if(ordersArePaused()) return reply({error:"orders_paused",message:ORDERS_PAUSED_MESSAGE},503);
+  if(ordersArePaused()) return reply({error:"orders_paused",message:ordersPausedMessage()},503);
   let body: Record<string,unknown>;
   try { const raw=await request.json(); if(!raw || typeof raw!=="object" || Array.isArray(raw)) return reply({error:"bad_request"},400); body=raw; } catch { return reply({error:"bad_request"},400); }
   const attemptId=typeof body.attemptId==="string"?body.attemptId:"";

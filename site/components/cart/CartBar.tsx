@@ -37,7 +37,7 @@ export function CartCount() {
         <path d="M6 7h12l-1 13H7z" />
         <path d="M9 7V5a3 3 0 0 1 6 0v2" />
       </svg>
-      <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em]">{ordersPaused ? "Oct 8" : ready ? totals.itemCount : 0}</span>
+      <span className="font-ui text-[11px] font-semibold uppercase tracking-[0.12em]">{ordersPaused ? "Closed" : ready ? totals.itemCount : 0}</span>
     </Link>
   );
 }

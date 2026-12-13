@@ -15,9 +15,9 @@ import { business, filled, money, rewardOffer, type Flavor, type Shop } from "@/
 import { getShop } from "@/lib/settings";
 import { menuFlavors } from "@/lib/menu-groups";
 import { ReadyNow } from "@/components/menu/ReadyNow";
-import { ThanksgivingNotice } from "@/components/ThanksgivingNotice";
+import { HolidayNotice } from "@/components/HolidayNotice";
 import { josephReview } from "@/lib/customer-testimonial";
-import { DELIVERY_ENABLED, PICKUP_LABEL, nextPickups } from "@/lib/fulfilment";
+import { DELIVERY_ENABLED, PICKUP_LABEL, holidayPhase, nextPickups } from "@/lib/fulfilment";
 import { blessingBagsThisYear } from "@/lib/orders-source";
 
 const stepsFor = () => [
@@ -115,7 +115,7 @@ export default async function HomePage() {
       </div>
 
 
-      <ThanksgivingNotice />
+      <HolidayNotice />
 
       <ReadyNow />
 
@@ -144,7 +144,7 @@ export default async function HomePage() {
           <p className="text-[18px] leading-snug text-bark">
             Choose a 4 oz (3 oz for nuts), 8 oz, or 1 lb bag. Next pickups: {nextPickups()}.
           </p>
-          <p className="text-[15px] italic text-sage">Order by Tuesday at 9 p.m. for Friday or Saturday porch pickup.</p>
+          <p className="text-[15px] italic text-sage">{holidayPhase() === "over" ? "Order by Tuesday at 9 p.m. for Friday or Saturday porch pickup." : "Holiday schedule: see the dates above."}</p>
         </aside>
       </section>
 

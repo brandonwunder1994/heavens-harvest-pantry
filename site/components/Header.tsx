@@ -8,7 +8,7 @@ import { PorchLight } from "@/components/PorchLight";
 import { business, type Shop } from "@/lib/content";
 import { porchState } from "@/lib/porch";
 import { PICKUP_LABEL } from "@/lib/fulfilment";
-import { ORDERS_PAUSED_MESSAGE, thanksgivingPhase } from "@/lib/fulfilment";
+import { holidayPhase, ordersPausedMessage } from "@/lib/fulfilment";
 import { useCart } from "@/components/cart/CartProvider";
 
 const leftLinks = [
@@ -29,18 +29,12 @@ export function Header({ shop }: { shop: Shop }) {
     <header>
       {ordersPaused ? (
         <div role="status" className="bg-brown px-6 py-3 text-center font-ui text-[12px] font-semibold tracking-[0.04em] text-cream sm:text-[13px]">
-          {ORDERS_PAUSED_MESSAGE} Browse the menu while you wait.
+          {ordersPausedMessage()} Browse the menu while you wait.
         </div>
       ) : null}
       <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-1 border-b border-dashed border-hedge px-6 py-3 text-center font-ui text-[10px] font-semibold uppercase tracking-[0.22em] text-sage sm:justify-between sm:px-10 lg:px-18 lg:text-[11px]">
         <span>
-          {ordersPaused
-            ? "Ordering temporarily paused"
-            : thanksgivingPhase() === "ordering"
-              ? "Thanksgiving: order by Sat 9 p.m. · Pickup Mon/Tue"
-              : thanksgivingPhase() === "closed"
-                ? "No pickups Nov 27–28 · Next pickups Dec 4–5"
-                : "Order by Tues, Porch Pickup Fri/Sat"}
+          {holidayLine(ordersPaused)}
         </span>
         {/* The lamp when there is something honest to say, and the line we
             always had when there is not. */}
@@ -98,4 +92,23 @@ export function Header({ shop }: { shop: Shop }) {
       </div>
     </header>
   );
+}
+
+/** The thin line at the very top, which follows the holiday schedule while it runs. */
+function holidayLine(ordersPaused: boolean): string {
+  switch (holidayPhase()) {
+    case "before":
+    case "christmas":
+      return "Christmas: order by Dec 19 for Dec 22 · by Dec 23 for Dec 24 or 26";
+    case "christmas-eve":
+      return "Christmas: order by Wed Dec 23, 9 p.m. · Pickup Dec 24 or 26";
+    case "break":
+      return "Closed for our holiday break · Orders reopen Jan 14";
+    case "january":
+      return "Order by Sat Jan 16, 9 p.m. · Porch pickup Tue Jan 19";
+    case "after-january":
+      return "Regular ordering opens again Wed Jan 20";
+    default:
+      return ordersPaused ? "Ordering temporarily paused" : "Order by Tues, Porch Pickup Fri/Sat";
+  }
 }
