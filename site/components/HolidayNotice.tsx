@@ -21,10 +21,10 @@ export function HolidayNotice() {
         <div aria-hidden="true" className="h-2 bg-[repeating-linear-gradient(135deg,#b3262b_0_14px,#f4eee2_14px_28px,#2f5a34_28px_42px,#f4eee2_42px_56px)]" />
         <StarField />
         <div aria-hidden="true" className="nv-shooting" />
-        <Holly className="pointer-events-none absolute left-1 top-3 w-16 -rotate-12 sm:left-2 sm:top-4 sm:w-32" />
-        <Holly className="pointer-events-none absolute right-1 top-3 w-16 rotate-12 sm:right-2 sm:top-4 sm:w-32" />
+        <Holly className="pointer-events-none absolute left-1 top-3 w-16 -rotate-12 sm:left-2 sm:top-4 sm:w-24 xl:w-28" />
+        <Holly className="pointer-events-none absolute right-1 top-3 w-16 rotate-12 sm:right-2 sm:top-4 sm:w-24 xl:w-28" />
 
-        <div className="relative grid items-center gap-6 px-7 pt-14 sm:px-12 sm:pt-12 lg:pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:px-16 lg:pt-12">
+        <div className="relative grid items-center gap-6 px-7 pt-14 sm:px-12 sm:pt-14 lg:pt-14 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:px-16 lg:pt-12">
           <div className="order-1 flex flex-col items-center text-center lg:order-2">
             <NativityReveal className="w-full max-w-[600px]" />
             <p className="verse m-0 mt-1 max-w-[560px] text-[18px] italic leading-snug text-[#fff1c2] sm:text-[21px]">
@@ -73,7 +73,7 @@ export function HolidayNotice() {
         </div>
 
         <div className="relative px-7 pb-10 pt-10 sm:px-12 lg:px-16 lg:pb-10 lg:pt-6">
-          <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
+          <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-3 xl:grid-flow-col xl:auto-cols-fr xl:grid-cols-none">
             {phase === "before" ? (
               <Card eyebrow="This week, as usual" title="Friday, Dec 18 & Saturday, Dec 19" note="Order by Tuesday, December 15, at 9 p.m." />
             ) : null}
