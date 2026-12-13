@@ -47,3 +47,15 @@
   --color-linen: #f3ebda;
   --color-rule: #ece3d1;
 }
+
+/* The Christmas ordering notice: twinkling stars, a breathing glow from the
+   manger, and a star that shines. All still when motion is turned off. */
+.nv-twinkle { animation: nv-twinkle 4s ease-in-out infinite; }
+.nv-breathe { animation: nv-breathe 5s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.nv-star { animation: nv-shine 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes nv-twinkle { 0%, 100% { opacity: 0.25; } 50% { opacity: 1; } }
+@keyframes nv-breathe { 0%, 100% { opacity: 0.85; } 50% { opacity: 1; } }
+@keyframes nv-shine { 0%, 100% { transform: scale(1); filter: drop-shadow(0 0 6px #fff1c2); } 50% { transform: scale(1.08); filter: drop-shadow(0 0 16px #f2c66d); } }
+@media (prefers-reduced-motion: reduce) {
+  .nv-twinkle, .nv-breathe, .nv-star { animation: none; }
+}
