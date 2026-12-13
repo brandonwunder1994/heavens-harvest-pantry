@@ -1,7 +1,8 @@
 import Link from "@/components/ShopLink";
 import { CrossWheat } from "@/components/Sprite";
 import { holidayPhase } from "@/lib/fulfilment";
-import { Holly, Nativity, StarField } from "@/components/Nativity";
+import { Holly, StarField } from "@/components/Nativity";
+import { NativityReveal } from "@/components/NativityReveal";
 
 /**
  * Lauren's Christmas and holiday-break schedule, built on the Thanksgiving
@@ -19,20 +20,20 @@ export function HolidayNotice() {
       <div className="relative overflow-hidden bg-[linear-gradient(180deg,#0b1430_0%,#14204a_55%,#1f2b55_100%)] text-cream shadow-[0_24px_60px_rgba(11,20,48,0.35)]">
         <div aria-hidden="true" className="h-2 bg-[repeating-linear-gradient(135deg,#b3262b_0_14px,#f4eee2_14px_28px,#2f5a34_28px_42px,#f4eee2_42px_56px)]" />
         <StarField />
+        <div aria-hidden="true" className="nv-shooting" />
         <Holly className="pointer-events-none absolute left-1 top-3 w-16 -rotate-12 sm:left-2 sm:top-4 sm:w-32" />
         <Holly className="pointer-events-none absolute right-1 top-3 w-16 rotate-12 sm:right-2 sm:top-4 sm:w-32" />
 
-        <div className="relative flex flex-col items-center px-7 pt-16 text-center sm:px-12 sm:pt-10 lg:px-16 lg:pt-12">
-          <div className="small-caps !text-gold">Holiday ordering schedule</div>
-          <Nativity className="mt-2 w-full max-w-[620px]" />
-          <p className="verse m-0 mt-1 max-w-[620px] text-[19px] italic leading-snug text-[#fff1c2] sm:text-[22px]">
-            “For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”
-            <span className="mt-1 block font-ui text-[12px] not-italic tracking-[0.18em] text-gold">LUKE 2:11</span>
-          </p>
-        </div>
-
-        <div className="relative grid gap-10 px-7 pb-11 pt-8 sm:px-12 lg:grid-cols-[0.95fr_1.05fr] lg:items-center lg:gap-14 lg:px-16 lg:pb-14">
-          <div className="flex flex-col items-start gap-4">
+        <div className="relative grid items-center gap-6 px-7 pt-14 sm:px-12 sm:pt-12 lg:pt-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-10 lg:px-16 lg:pt-12">
+          <div className="order-1 flex flex-col items-center text-center lg:order-2">
+            <NativityReveal className="w-full max-w-[600px]" />
+            <p className="verse m-0 mt-1 max-w-[560px] text-[18px] italic leading-snug text-[#fff1c2] sm:text-[21px]">
+              “For unto you is born this day in the city of David a Saviour, which is Christ the Lord.”
+              <span className="mt-1 block font-ui text-[12px] not-italic tracking-[0.18em] text-gold">LUKE 2:11</span>
+            </p>
+          </div>
+          <div className="order-2 flex flex-col items-start gap-4 lg:order-1">
+            <div className="small-caps !text-gold">Holiday ordering schedule</div>
             <h2 id="holiday-schedule" className="display m-0 text-[42px] leading-[1.02] text-cream sm:text-[56px]">
               {christmas ? (
                 <>
@@ -69,8 +70,10 @@ export function HolidayNotice() {
               </Link>
             ) : null}
           </div>
+        </div>
 
-          <ol className="m-0 flex list-none flex-col gap-3 p-0">
+        <div className="relative px-7 pb-10 pt-10 sm:px-12 lg:px-16 lg:pb-10 lg:pt-6">
+          <ol className="m-0 grid list-none gap-3 p-0 sm:grid-cols-2 lg:grid-cols-[repeat(auto-fit,minmax(170px,1fr))]">
             {phase === "before" ? (
               <Card eyebrow="This week, as usual" title="Friday, Dec 18 & Saturday, Dec 19" note="Order by Tuesday, December 15, at 9 p.m." />
             ) : null}
@@ -109,7 +112,7 @@ export function HolidayNotice() {
 function Card({ eyebrow, title, note, highlight, quiet }: { eyebrow: string; title: string; note: string; highlight?: boolean; quiet?: boolean }) {
   return (
     <li
-      className={`flex flex-col gap-1 px-6 py-5 ${
+      className={`flex flex-col gap-1 px-5 py-4 ${
         highlight
           ? "border-l-4 border-[#b3262b] bg-cream text-ink shadow-[0_14px_30px_rgba(0,0,0,0.35)]"
           : quiet
@@ -118,8 +121,8 @@ function Card({ eyebrow, title, note, highlight, quiet }: { eyebrow: string; tit
       }`}
     >
       <span className={`caps text-[11px] ${highlight ? "text-[#b3262b]" : "text-[#f2c66d]"}`}>{eyebrow}</span>
-      <span className={`display text-[26px] leading-tight sm:text-[30px] ${highlight ? "text-ink" : "text-cream"}`}>{title}</span>
-      <span className={`font-ui text-[15px] ${highlight ? "text-bark" : "text-[#e6e2f0]"}`}>{note}</span>
+      <span className={`display text-[24px] leading-tight lg:text-[22px] xl:text-[24px] ${highlight ? "text-ink" : "text-cream"}`}>{title}</span>
+      <span className={`font-ui text-[14px] leading-snug ${highlight ? "text-bark" : "text-[#e6e2f0]"}`}>{note}</span>
     </li>
   );
 }

@@ -59,3 +59,52 @@
 @media (prefers-reduced-motion: reduce) {
   .nv-twinkle, .nv-breathe, .nv-star { animation: none; }
 }
+
+/* Turning rays, a shimmering beam, sparks falling into the manger, a halo
+   that pulses, a grazing sheep, and now and then a shooting star. */
+.nv-rays { animation: nv-turn 40s linear infinite; transform-box: view-box; transform-origin: 300px 40px; }
+.nv-shimmer { animation: nv-shimmer 4s ease-in-out infinite; }
+.nv-spark { animation: nv-fall 4s linear infinite; opacity: 0; }
+.nv-halo { animation: nv-halo 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+.nv-graze { animation: nv-graze 6s ease-in-out infinite; transform-box: view-box; transform-origin: 66px 312px; }
+@keyframes nv-turn { to { transform: rotate(360deg); } }
+@keyframes nv-shimmer { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.7; } }
+@keyframes nv-fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 1; }
+  80% { opacity: 0.9; }
+  100% { transform: translate(var(--nv-drift, 6px), 195px); opacity: 0; }
+}
+@keyframes nv-halo { 0%, 100% { transform: scale(1); opacity: 0.8; } 50% { transform: scale(1.35); opacity: 0.15; } }
+@keyframes nv-graze { 0%, 60%, 100% { transform: rotate(0deg); } 70%, 90% { transform: rotate(-16deg); } }
+
+.nv-shooting {
+  position: absolute; top: 12%; left: 8%; width: 140px; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 243, 207, 0), #fff8e1);
+  border-radius: 2px; opacity: 0; transform: rotate(18deg);
+  animation: nv-shoot 9s ease-in 2s infinite;
+}
+@keyframes nv-shoot {
+  0%, 86% { opacity: 0; transform: translate(0, 0) rotate(18deg); }
+  88% { opacity: 1; }
+  96% { opacity: 0; transform: translate(380px, 124px) rotate(18deg); }
+  100% { opacity: 0; }
+}
+
+/* The reveal: hidden pieces wait, then arrive one after another. */
+[data-nv] .nv-in-star, [data-nv] .nv-in-beam, [data-nv] .nv-in-glow, [data-nv] .nv-in-halo {
+  transition: opacity 1s ease, transform 1.2s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transform-box: view-box;
+}
+[data-nv="wait"] .nv-in-star { opacity: 0; transform: translateY(-40px) scale(0.4); transform-origin: 300px 40px; }
+[data-nv="wait"] .nv-in-beam { opacity: 0; transform: scaleY(0); transform-origin: 300px 52px; }
+[data-nv="wait"] .nv-in-glow, [data-nv="wait"] .nv-in-halo { opacity: 0; }
+[data-nv="in"] .nv-in-star { transform-origin: 300px 40px; }
+[data-nv="in"] .nv-in-beam { transition-delay: 0.7s; transform-origin: 300px 52px; }
+[data-nv="in"] .nv-in-glow { transition-delay: 1.4s; transition-duration: 1.6s; }
+[data-nv="in"] .nv-in-halo { transition-delay: 2.1s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .nv-rays, .nv-shimmer, .nv-halo, .nv-graze, .nv-shooting { animation: none; }
+  .nv-spark { display: none; }
+}

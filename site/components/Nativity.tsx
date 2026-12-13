@@ -6,7 +6,7 @@
 export function Nativity({ className = "" }: { className?: string }) {
   const shade = "#070b1c";
   return (
-    <svg viewBox="0 0 600 360" className={className} role="img" aria-label="Baby Jesus in the manger with Mary and Joseph, under the star of Bethlehem">
+    <svg viewBox="0 -12 600 372" className={className} role="img" aria-label="Baby Jesus in the manger with Mary and Joseph, under the star of Bethlehem">
       <defs>
         <radialGradient id="nv-glow" cx="300" cy="268" r="190" gradientUnits="userSpaceOnUse">
           <stop offset="0" stopColor="#ffe7a8" stopOpacity="0.95" />
@@ -26,16 +26,38 @@ export function Nativity({ className = "" }: { className?: string }) {
       </defs>
 
       {/* the light from the manger */}
-      <circle cx="300" cy="268" r="190" fill="url(#nv-glow)" className="nv-breathe" />
+      <g className="nv-in-glow">
+        <circle cx="300" cy="268" r="190" fill="url(#nv-glow)" className="nv-breathe" />
+      </g>
 
-      {/* the star and its beam */}
-      <polygon points="300,52 252,300 348,300" fill="url(#nv-beam)" opacity="0.55" />
+      {/* the star, its turning rays, and the beam it sends down */}
+      <g className="nv-in-beam">
+        <polygon points="300,52 252,300 348,300" fill="url(#nv-beam)" className="nv-shimmer" />
+        {SPARKS.map((k, i) => (
+          <circle
+            key={i}
+            cx={k.x}
+            cy="70"
+            r={k.r}
+            fill="#fff3cf"
+            className="nv-spark"
+            style={{ animationDelay: `${k.delay}s`, animationDuration: `${k.dur}s` }}
+          />
+        ))}
+      </g>
+      <g className="nv-in-star">
+      <g className="nv-rays" opacity="0.4">
+        {Array.from({ length: 12 }, (_, i) => (
+          <polygon key={i} points="300,40 297,-10 303,-10" fill="#fff1c2" opacity={i % 2 ? 0.35 : 0.7} transform={`rotate(${i * 30} 300 40)`} />
+        ))}
+      </g>
       <g className="nv-star">
         <circle cx="300" cy="40" r="34" fill="url(#nv-star)" />
         <path
           d="M300 4 L305 33 L330 22 L309 39 L336 40 L309 43 L326 60 L304 48 L300 78 L296 48 L274 60 L291 43 L264 40 L291 39 L270 22 L295 33 Z"
           fill="#fff8e1"
         />
+      </g>
       </g>
 
       {/* the stable */}
@@ -70,8 +92,10 @@ export function Nativity({ className = "" }: { className?: string }) {
         <path d="M266 296 L262 324 M334 296 L338 324 M276 296 L320 326 M324 296 L280 326" stroke={shade} strokeWidth="5" strokeLinecap="round" />
         <path d="M258 274 L342 274 L332 298 L268 298 Z" fill={shade} />
         <path d="M262 274 l6 -8 l4 7 l6 -9 l5 8 l6 -7 l5 8 l7 -8 l5 8 l6 -8 l5 7 l6 -8 l5 8 l6 -7 l4 9 Z" fill="#b98d45" />
-        <circle cx="281" cy="262" r="17" fill="#fff3cf" opacity="0.5" className="nv-breathe" />
-        <circle cx="281" cy="262" r="12" fill="none" stroke="#f2c66d" strokeWidth="1.6" />
+        <g className="nv-in-halo">
+          <circle cx="281" cy="262" r="17" fill="#fff3cf" opacity="0.5" className="nv-breathe" />
+          <circle cx="281" cy="262" r="12" fill="none" stroke="#f2c66d" strokeWidth="1.6" className="nv-halo" />
+        </g>
         <ellipse cx="304" cy="266" rx="24" ry="8.5" fill="#f8f1df" />
         <circle cx="281" cy="262" r="7" fill="#f8f1df" />
       </g>
@@ -79,7 +103,9 @@ export function Nativity({ className = "" }: { className?: string }) {
       {/* a sheep keeping watch */}
       <g fill={shade}>
         <ellipse cx="80" cy="318" rx="28" ry="15" />
-        <ellipse cx="50" cy="310" rx="10" ry="7.5" transform="rotate(-18 50 310)" />
+        <g className="nv-graze">
+          <ellipse cx="50" cy="310" rx="10" ry="7.5" transform="rotate(-18 50 310)" />
+        </g>
         <rect x="64" y="324" width="5" height="12" />
         <rect x="92" y="324" width="5" height="12" />
         <ellipse cx="528" cy="326" rx="22" ry="11" />
@@ -88,6 +114,14 @@ export function Nativity({ className = "" }: { className?: string }) {
     </svg>
   );
 }
+
+/** Gold sparks drifting down the beam into the manger. */
+const SPARKS = Array.from({ length: 14 }, (_, i) => ({
+  x: 292 + ((i * 37) % 17),
+  r: i % 4 === 0 ? 2.2 : 1.4,
+  delay: (i * 0.53) % 6,
+  dur: 3.6 + ((i * 0.7) % 2.4),
+}));
 
 /** A sprig of holly for the corners. */
 export function Holly({ className = "" }: { className?: string }) {
