@@ -20,7 +20,7 @@ const steps: { title: string; body: string }[] = [
   { title: "Open Ads Manager", body: "On a computer, go to adsmanager.facebook.com and sign in with the Facebook account that runs the pantry's Page. Do not use the blue Boost button on a post. Ads Manager lets you pick exactly who sees it." },
   { title: "Tap + Create", body: "It is the green button near the top left." },
   { title: "Choose Traffic", body: "Pick Traffic, then Continue. Name the campaign “Vistancia test”. If Meta asks what to count, choose Link clicks (not Landing page views)." },
-  { title: "Set the money", body: "Budget: Daily, $5. Schedule: start today and set an end date 5 days from now, so it stops by itself. Where it says Conversion location, pick Website." },
+  { title: "Set the money", body: "Budget: Daily, $1. That is the least Meta allows. If Meta says it is too low, use the lowest amount it suggests. Schedule: start today and set an end date 7 days from now, so it stops by itself. Where it says Conversion location, pick Website. Leave “When you get charged” on Impressions." },
   { title: "Pick your neighbors", body: "Under Locations, remove “United States”. Tap Drop pin (or type your street address) and put the pin in the middle of Vistancia. Set the circle to 3 miles. Typing just “Vistancia” or “Peoria” will not work for a small circle. Set ages to 25 to 65. Meta may still show it a little outside that age range, which is fine." },
   { title: "Leave placements on automatic", body: "Keep “Advantage+ placements” on. Meta will show it on Facebook and Instagram wherever it is cheapest." },
   { title: "Add your photo", body: "Choose the pantry's Facebook Page (and Instagram, if it shows). Format: Single image. Upload one real photo, like a jar on your counter in good window light. Real beats fancy." },
@@ -104,25 +104,20 @@ export default async function RunAnAdPage() {
         <h2 id="rules" className="owner-section-title">Three rules while it runs</h2>
         <ol className="mt-3 list-decimal space-y-2 pl-6 leading-relaxed">
           <li><strong>Hands off for 2 days.</strong> Changing it early makes Meta start learning over.</li>
-          <li><strong>Start small.</strong> $5 a day for 5 days is $25. That is enough to learn if Vistancia responds.</li>
+          <li><strong>Start as small as Meta allows.</strong> $1 a day for 7 days is $7. Roughly 100 neighbors a day will see it, enough to learn if Vistancia responds.</li>
           <li><strong>Judge it on orders, not likes.</strong> Likes are nice. Orders pay for flour.</li>
         </ol>
       </section>
 
       <section className="max-w-[820px]" aria-labelledby="read">
         <h2 id="read" className="owner-section-title">How to read the results</h2>
-        <p className="mt-2 leading-relaxed">In Ads Manager (or the free Meta Ads Manager phone app), open your campaign and look at three numbers:</p>
-        <dl className="mt-3 grid gap-2 leading-relaxed">
-          <div><dt className="inline font-semibold">Reach</dt><dd className="inline"> — how many people saw it.</dd></div>
-          <div><dt className="inline font-semibold">Link clicks</dt><dd className="inline"> — how many tapped through to your shop.</dd></div>
-          <div><dt className="inline font-semibold">Cost per link click</dt><dd className="inline"> — what each visit cost you.</dd></div>
-        </dl>
+        <p className="mt-2 leading-relaxed">After the 7 days, look at the orders box at the top of this page. In Ads Manager (or the Muse app), check how many people clicked.</p>
         <table className="owner-table mt-4">
-          <thead><tr><th>Cost per link click</th><th>What to do</th></tr></thead>
+          <thead><tr><th>What happened</th><th>What to do</th></tr></thead>
           <tbody>
-            <tr><td>Under $1</td><td><span className="owner-badge">Great</span> Let it finish. If orders came in, run it again at $10 a day.</td></tr>
-            <tr><td>$1 to $2</td><td><span className="owner-badge is-waiting">Okay</span> Let it finish, then try a different photo next time.</td></tr>
-            <tr><td>Over $2 after 3 days</td><td><span className="owner-badge is-waiting">Stop</span> Turn it off and try a new photo or new words.</td></tr>
+            <tr><td>Any orders came in</td><td><span className="owner-badge">Great</span> Run it again. Later you can try $2 a day.</td></tr>
+            <tr><td>People clicked, nobody ordered</td><td><span className="owner-badge is-waiting">Okay</span> Run it one more week with a new photo.</td></tr>
+            <tr><td>Almost no clicks</td><td><span className="owner-badge is-waiting">Change it</span> Try new words and a new photo next time.</td></tr>
           </tbody>
         </table>
         <p className="owner-muted mt-4">To pause an ad: in Ads Manager, flip the switch next to the campaign to off. You can turn it back on any time.</p>
