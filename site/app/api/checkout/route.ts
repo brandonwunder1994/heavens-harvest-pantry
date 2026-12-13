@@ -12,6 +12,7 @@ import { getStoredOrder, reserveOrder, attachSession, privatePickup, reconcileOp
 import { sql } from "@/lib/db";
 import { cleanExtras } from "@/lib/extras";
 import { extrasWithinStock } from "@/lib/extras-store";
+import { cleanSource } from "@/lib/ad-source";
 
 const reply=(body:unknown,status=200)=>NextResponse.json(body,{status,headers:{"Cache-Control":"no-store"}});
 export async function POST(request: Request) {
@@ -48,7 +49,8 @@ export async function POST(request: Request) {
       const extraSetting=order.lines.some(l=>l.slug.startsWith("extra-"))?cleanExtras((await sql()`select value from settings where key='extras'`)[0]?.value):null;
       if(extraSetting&&!(await extrasWithinStock(extraSetting,order.lines,false)))return reply({error:"extras_sold_out",message:"Sorry, someone just claimed the last of those. Check what is still ready now, or order the next bake."},409);
       const params=checkoutSessionParams(shop,order,totals,origin,undefined,tax.rates);
-      params.metadata={...params.metadata,order_id:attemptId};
+      const source=cleanSource(body.source);
+      params.metadata={...params.metadata,order_id:attemptId,...(source?{source}:{})};
       if(params.payment_intent_data) params.payment_intent_data.metadata={...params.metadata};
       stored=await reserveOrder(attemptId,fingerprint,{order,totals,sessionParams:params});
       if(stored&&extraSetting&&!(await extrasWithinStock(extraSetting,order.lines,true))){await sql()`select release_bake_order(${attemptId}::uuid)`;return reply({error:"extras_sold_out",message:"Sorry, someone just claimed the last of those. Check what is still ready now, or order the next bake."},409);}

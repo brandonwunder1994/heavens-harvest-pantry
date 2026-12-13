@@ -1,4 +1,5 @@
 "use client";
+import { readSource } from "@/lib/ad-source";
 import Link, { usePractice } from "@/components/ShopLink";
 import { useRouter } from "next/navigation";
 import { useRef,useState } from "react";
@@ -27,8 +28,8 @@ export function CheckoutForm({paymentsLive,testMode,pickupDate:nextBakeDate,publ
   const personal=cart.totals.lines.filter(p=>!p.line.gift),chocolate=personal.some(p=>p.flavor.requiresCooling);
   const field="w-full border border-sand bg-cream px-3 py-3 font-ui text-[15px] text-ink";
   async function submit(event:React.FormEvent){event.preventDefault();setFailure("");setErrors({});setSubmitting(true);
-    const [date,period]=slot.split(":");
-    const body={lines:cart.lines,jarsReturned:0,blessingBags:0,expectedTotalCents:cart.totals.totalCents,details:{method:"dropoff",runArea:"Porch pickup",runDate:personal.length?date:pickupDate,pickupPeriod:personal.length?period:undefined,name,phone,note,prayer:"",address:""}};
+    const [date,period]=slot.split(":");const source=readSource();
+    const body={lines:cart.lines,jarsReturned:0,blessingBags:0,expectedTotalCents:cart.totals.totalCents,details:{method:"dropoff",runArea:"Porch pickup",runDate:personal.length?date:pickupDate,pickupPeriod:personal.length?period:undefined,name,phone,note,prayer:"",address:""},...(!practice&&source?{source}:{})};
     const key=JSON.stringify(body);if(attempt.current?.key!==key)attempt.current={key,id:crypto.randomUUID()};
     try {const response=await fetch(simulated?"/api/mock/simulate":practice?"/api/mock/checkout":"/api/checkout",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...body,attemptId:attempt.current.id,...(simulated?{action:"prepare"}:{})})});const data=await response.json();
       if(data.confirmationUrl){router.push(data.confirmationUrl);return;}

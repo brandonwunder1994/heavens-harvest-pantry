@@ -73,3 +73,13 @@ test("payment, tax, capacity, current-menu and pickup prerequisites remain enfor
   assert.equal(response.status, 503); assert.equal((await response.json()).error, "tax_setup_pending");
   assert.equal(state.reserved, 0);
 });
+test("the ad tag rides along on the payment, and junk tags are dropped", async () => {
+  const seen = [];
+  state.stripe.checkout.sessions.create = async params => { seen.push(params.metadata); return { id: "cs_test_isolated", status: "open", client_secret: "isolated-client-secret" }; };
+  assert.equal((await send({ ...input(), source: "fb" })).status, 200);
+  assert.equal((await send({ ...input(), source: "<b>bad</b>" })).status, 200);
+  assert.equal((await send(input())).status, 200);
+  assert.equal(seen[0].source, "fb");
+  assert.equal("source" in seen[1], false);
+  assert.equal("source" in seen[2], false);
+});

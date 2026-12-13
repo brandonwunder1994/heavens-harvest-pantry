@@ -32,6 +32,8 @@ export type Order = {
   items: OrderItem[];
   delivered: boolean;
   paymentIntentId: string | null;
+  /** The `?src=` tag of the link they came in on: fb for the ad, qr for a bag. */
+  source?: string;
 };
 
 /** The shape we need out of a Stripe session, kept narrow so this file can be
@@ -87,6 +89,7 @@ export function toOrder(session: SessionLike): Order {
     items: parseItems(meta.items ?? ""),
     delivered: meta.delivered === "yes",
     paymentIntentId: typeof pi === "string" ? pi : (pi?.id ?? null),
+    ...(meta.source ? { source: meta.source } : {}),
   };
 }
 

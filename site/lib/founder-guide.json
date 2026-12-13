@@ -194,5 +194,16 @@
       "Printed words are cut off: check the size in Katasymbol and print one test label again."
     ],
     "tip": "When asking for help, say which tab you used and what the message says."
+  },
+  {
+    "id": "ads",
+    "title": "Run an ad",
+    "steps": [
+      "Open Run an ad from the menu.",
+      "Follow the numbered steps to make one small Facebook and Instagram ad for Vistancia in Meta Ads Manager.",
+      "Use the Copy buttons for the words and the link. Always use that link.",
+      "Come back to Run an ad to see how many paid orders came from the ad."
+    ],
+    "tip": "Start with $5 a day for 5 days. Leave it alone for the first 2 days."
   }
 ]

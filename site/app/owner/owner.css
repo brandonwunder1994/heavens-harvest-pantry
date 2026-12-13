@@ -67,3 +67,7 @@
   .owner-responsive-table tr { border-bottom: 1px solid #d8cfbf; padding: 12px 0; }
   .owner-responsive-table td { padding: 4px 0; border: 0; }
 }
+.owner-copy { border: 1px solid #d8cfbf; background: #fffdf8; padding: 14px 16px; }
+.owner-steps { display: grid; gap: 18px; list-style: none; padding: 0; margin-bottom: 0; }
+.owner-steps li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 14px; align-items: start; }
+.owner-step-number { display: inline-flex; width: 36px; height: 36px; align-items: center; justify-content: center; border-radius: 999px; background: #5b3d1e; color: #faf6ee; font-weight: 600; font-variant-numeric: tabular-nums; }

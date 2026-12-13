@@ -14,6 +14,7 @@ import { PracticeContext } from "@/components/ShopLink";
 import { cleanName } from "@/lib/blend";
 import type { Shop } from "@/lib/content";
 import { ordersArePaused } from "@/lib/fulfilment";
+import { rememberSource } from "@/lib/ad-source";
 
 const STORAGE_KEY = "hhp-cart-v1";
 
@@ -75,7 +76,8 @@ export function CartProvider({ shop, initialOrdersPaused, storageKey = STORAGE_K
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setState(read(storageKey));
     setReady(true);
-  }, [storageKey]);
+    if (!practice) rememberSource(window.location.search);
+  }, [storageKey, practice]);
 
   useEffect(() => {
     if (!ready) return;

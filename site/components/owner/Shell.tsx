@@ -20,6 +20,7 @@ const sections: Section[] = [
   { href: "/owner/costs", label: "Costs & profit" },
   { href: "/owner/extras", label: "Extras & stock" },
   { href: "/owner/giveaway", label: "Giveaway" },
+  { href: "/owner/ads", label: "Run an ad" },
   { href: "/owner/print", label: "Print studio" },
   { href: "/owner/settings", label: "Settings" },
   { href: "/owner/change-password", label: "Change password" },
