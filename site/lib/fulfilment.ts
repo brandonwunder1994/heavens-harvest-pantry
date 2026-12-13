@@ -114,6 +114,11 @@ export function pickupDate(now = Date.now()): string {
  * "christmas-eve" until the Dec 24/26 list closes, then the break, the January
  * week, the days after it closes, and "over" once ordinary weeks return.
  */
+/** The homepage's Christmas dressing (nativity, snow, bows, Christmas verses) comes down at midnight starting Dec 26 in Arizona. */
+export const CHRISTMAS_DRESS_ENDS = Date.parse("2026-12-26T07:00:00Z");
+export function isChristmasDress(now = Date.now()): boolean {
+  return now < CHRISTMAS_DRESS_ENDS;
+}
 export function holidayPhase(now = Date.now()): "before" | "christmas" | "christmas-eve" | "break" | "january" | "after-january" | "over" {
   if (now >= HOLIDAY.resumesAt) return "over";
   if (now >= HOLIDAY_BAKES[2].closesAt) return "after-january";

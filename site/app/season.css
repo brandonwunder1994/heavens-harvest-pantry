@@ -108,3 +108,21 @@
   .nv-rays, .nv-shimmer, .nv-halo, .nv-graze, .nv-shooting { animation: none; }
   .nv-spark { display: none; }
 }
+
+/* Christmas snow over the top picture. */
+.snowfall { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.flake {
+  position: absolute; top: -12px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #ffffff 0 40%, #eef3fb 75%, #d9e2ef 100%);
+  box-shadow: 0 0 0 0.6px rgba(120, 132, 156, 0.45), 0 1px 5px rgba(70, 82, 110, 0.35);
+  animation-name: snow-fall; animation-timing-function: linear; animation-iteration-count: infinite;
+}
+@keyframes snow-fall {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: 0.95; }
+  50% { transform: translate(var(--drift), 50vh); }
+  92% { opacity: 0.85; }
+  100% { transform: translate(0, 100vh); opacity: 0; }
+}
+@media (max-width: 639px) { .flake-wide { display: none; } }
+@media (prefers-reduced-motion: reduce) { .snowfall { display: none; } }

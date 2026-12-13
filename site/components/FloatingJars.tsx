@@ -14,7 +14,7 @@ type Card = Flavor & { src: string; lineupOnly: boolean };
  * The lineup: one bag of each flavor, floating. The shadow lives under the
  * bag, not in the picture, so it can spread as the bag lifts.
  */
-export function FloatingJars({ flavors, title = "The Lineup", id = "float-shelf" }: { flavors: Flavor[]; title?: string; id?: string }) {
+export function FloatingJars({ flavors, title = "The Lineup", id = "float-shelf", festive = false, giftLine = true }: { flavors: Flavor[]; title?: string; id?: string; festive?: boolean; giftLine?: boolean }) {
   const lineup = flavors.map(flavor => ({ ...flavor, lineupOnly: false }));
   const cards = lineup
     .map((flavor) => {
@@ -32,6 +32,7 @@ export function FloatingJars({ flavors, title = "The Lineup", id = "float-shelf"
       <h2 id={`${id}-title`} className="float-title">
         {title}
       </h2>
+      {festive && giftLine ? <p className="float-gift-line">Stocking stuffers &amp; neighbor gifts: add a gift note in your order.</p> : null}
       <div className="float-row" data-hot={hot ? "yes" : "no"}>
         {cards.map((flavor, i) => (
           <FloatingJar
@@ -45,6 +46,7 @@ export function FloatingJars({ flavors, title = "The Lineup", id = "float-shelf"
             mark="none"
             sizeOz={16}
             caption
+            festive={festive}
           />
         ))}
       </div>
@@ -65,6 +67,7 @@ export function FloatingJar({
   caption = false,
   onSelect,
   onHot,
+  festive = false,
 }: {
   flavor: Flavor;
   featured?: boolean;
@@ -79,6 +82,8 @@ export function FloatingJar({
   caption?: boolean;
   onSelect?: () => void;
   onHot?: (slug: string | null) => void;
+  /** Through Christmas Day: a red bow and a little gift tag on the pack. */
+  festive?: boolean;
 }) {
   const src = packPhotoFor(flavor, format);
   const [tilt, setTilt] = useState({ x: 0, y: 0 });
@@ -150,6 +155,7 @@ export function FloatingJar({
           ) : null}
           <span className="float-shine" aria-hidden />
           <span className="float-glow" aria-hidden />
+          {festive ? <GiftBow /> : null}
         </span>
       </span>
       <span className="float-shadow" aria-hidden />
@@ -174,5 +180,30 @@ export function FloatingJar({
     <Link href={`/menu#${flavor.slug}`} {...shared}>
       {inner}
     </Link>
+  );
+}
+
+/** A red satin bow with a little gift tag, tied at the top of the pack. */
+function GiftBow() {
+  return (
+    <span className="float-bow" aria-hidden>
+      <svg viewBox="0 0 120 92" focusable="false">
+        <defs>
+          <linearGradient id="bow-satin" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stopColor="#d6403b" />
+            <stop offset="1" stopColor="#8f1d22" />
+          </linearGradient>
+        </defs>
+        <path d="M58 36 C50 52 44 70 36 88 L46 86 L52 92 C56 74 60 56 62 38 Z" fill="#a8232a" />
+        <path d="M62 36 C70 52 76 70 84 88 L74 86 L68 92 C64 74 60 56 58 38 Z" fill="#b3262b" />
+        <path d="M60 34 C44 10 14 6 10 22 C6 38 34 44 60 38 Z" fill="url(#bow-satin)" />
+        <path d="M60 34 C76 10 106 6 110 22 C114 38 86 44 60 38 Z" fill="url(#bow-satin)" />
+        <path d="M22 22 C30 18 44 24 54 32" stroke="#f08a80" strokeWidth="2.2" fill="none" opacity="0.7" strokeLinecap="round" />
+        <path d="M98 22 C90 18 76 24 66 32" stroke="#f08a80" strokeWidth="2.2" fill="none" opacity="0.7" strokeLinecap="round" />
+        <ellipse cx="60" cy="36" rx="9" ry="8" fill="#9c1f25" />
+        <ellipse cx="58" cy="33.5" rx="3.5" ry="2.5" fill="#f08a80" opacity="0.6" />
+      </svg>
+      <span className="float-tag">a gift</span>
+    </span>
   );
 }

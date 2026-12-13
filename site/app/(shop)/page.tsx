@@ -16,8 +16,9 @@ import { getShop } from "@/lib/settings";
 import { menuFlavors } from "@/lib/menu-groups";
 import { ReadyNow } from "@/components/menu/ReadyNow";
 import { HolidayNotice } from "@/components/HolidayNotice";
+import { Snow } from "@/components/Snow";
 import { josephReview } from "@/lib/customer-testimonial";
-import { DELIVERY_ENABLED, PICKUP_LABEL, holidayPhase, nextPickups } from "@/lib/fulfilment";
+import { DELIVERY_ENABLED, PICKUP_LABEL, holidayPhase, isChristmasDress, nextPickups } from "@/lib/fulfilment";
 import { blessingBagsThisYear } from "@/lib/orders-source";
 
 const stepsFor = () => [
@@ -38,13 +39,35 @@ const stepsFor = () => [
   },
 ];
 
+/** Through Christmas Day the homepage reads the Christmas story instead of the usual verses (KJV). */
+const CHRISTMAS_VERSES = {
+  work: {
+    text: "For unto us a child is born, unto us a son is given: and the government shall be upon his shoulder: and his name shall be called Wonderful, Counsellor, The mighty God, The everlasting Father, The Prince of Peace.",
+    reference: "Isaiah 9:6",
+  },
+  card: {
+    text: "Fear not: for, behold, I bring you good tidings of great joy, which shall be to all people.",
+    reference: "Luke 2:10",
+  },
+  giving: {
+    text: "For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life.",
+    reference: "John 3:16",
+  },
+  table: {
+    text: "And the Word was made flesh, and dwelt among us, (and we beheld his glory, the glory as of the only begotten of the Father,) full of grace and truth.",
+    reference: "John 1:14",
+  },
+};
+
 export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function HomePage() {
   // The hero does not need Stripe or reviews. Those wait below, in their own
   // holes, so a slow order book cannot keep the headline off the screen.
   const shop = await getShop();
-  const { blessingBag, jarRules, verses } = shop;
+  const { blessingBag, jarRules } = shop;
+  const christmasDress = isChristmasDress();
+  const verses = christmasDress ? { ...shop.verses, ...CHRISTMAS_VERSES } : shop.verses;
   const steps = stepsFor();
   const deal = readyNowDeal(shop);
 
@@ -61,7 +84,8 @@ export default async function HomePage() {
       <link rel="preload" href="/hero/jar-filled.png" as="image" />
       <link rel="preload" href="/hero/jar-empty.png" as="image" />
       <ThePour className="min-h-[84vh] w-full lg:min-h-[78vh]">
-        <div className="mx-auto flex min-h-[84vh] w-full max-w-[1296px] items-end px-6 pb-10 sm:px-10 lg:min-h-[78vh] lg:items-center lg:px-18 lg:pb-0">
+        {christmasDress ? <Snow /> : null}
+        <div className="relative mx-auto flex min-h-[84vh] w-full max-w-[1296px] items-end px-6 pb-10 sm:px-10 lg:min-h-[78vh] lg:items-center lg:px-18 lg:pb-0">
           <div className="flex max-w-[600px] flex-col items-start gap-5 text-left">
             {deal ? (
               <a href="#ready-now-extras" className="ready-tag">
@@ -111,7 +135,7 @@ export default async function HomePage() {
       </ThePour>
 
       <div className="mx-auto mt-5 w-full max-w-[1296px] px-6 sm:px-10 lg:px-18">
-        <HeroShelf flavors={menuFlavors(shop.flavors)} />
+        <HeroShelf flavors={menuFlavors(shop.flavors)} festive={christmasDress} />
       </div>
 
 

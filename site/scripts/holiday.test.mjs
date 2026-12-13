@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { holidayPhase, nextPickupsShort, ordersArePaused, pickupDate, pickupDaysFor, pickupOptions } from "@/lib/fulfilment";
+import { holidayPhase, isChristmasDress, nextPickupsShort, ordersArePaused, pickupDate, pickupDaysFor, pickupOptions } from "@/lib/fulfilment";
 
 // Arizona is UTC-7 all year.
 const az = (local) => Date.parse(`${local}-07:00`);
@@ -54,4 +54,10 @@ test("regular weeks return Wed Jan 20", () => {
 test("holiday bakes are picked up on their own days", () => {
   assert.deepEqual(pickupDaysFor("2026-12-24"), ["2026-12-24", "2026-12-26"]);
   assert.deepEqual(pickupDaysFor("2026-12-18"), ["2026-12-18", "2026-12-19"]);
+});
+
+test("the Christmas dressing comes down at midnight starting December 26", () => {
+  assert.equal(isChristmasDress(az("2026-12-13T12:00:00")), true);
+  assert.equal(isChristmasDress(az("2026-12-25T23:59:00")), true);
+  assert.equal(isChristmasDress(az("2026-12-26T00:00:00")), false);
 });

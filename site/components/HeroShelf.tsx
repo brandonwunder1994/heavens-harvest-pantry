@@ -3,13 +3,13 @@ import type { Flavor } from "@/lib/content";
 import { isNut } from "@/lib/products";
 
 /** The two lineups on the front of the shop: granola first, then the candied nuts. */
-export function HeroShelf({ flavors }: { flavors: Flavor[] }) {
+export function HeroShelf({ flavors, festive = false }: { flavors: Flavor[]; festive?: boolean }) {
   const nuts = flavors.filter(isNut);
   const granola = flavors.filter(flavor => !isNut(flavor));
   return (
     <>
-      <FloatingJars flavors={granola} title="The Granola Lineup" id="granola-lineup" />
-      <FloatingJars flavors={nuts} title="The Candied Nuts Lineup" id="nuts-lineup" />
+      <FloatingJars flavors={granola} title="The Granola Lineup" id="granola-lineup" festive={festive} />
+      <FloatingJars flavors={nuts} title="The Candied Nuts Lineup" id="nuts-lineup" festive={festive} giftLine={false} />
     </>
   );
 }
