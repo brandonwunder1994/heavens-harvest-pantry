@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { isSignedIn, ownerConfigured, startSession, verifyCredentials } from "@/lib/owner-auth";
@@ -100,6 +101,10 @@ export default async function OwnerLoginPage({
           Sign in
         </button>
       </form>
+
+      <Link href="/owner/forgot-password" className="py-2 font-ui text-[14px] text-brown underline underline-offset-4">
+        Forgot password?
+      </Link>
 
       <p className="text-center font-ui text-[11px] leading-relaxed text-faint">
         This page is only for the pantry. Customers never see it, and it is kept out of search results.

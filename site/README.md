@@ -60,6 +60,10 @@ and then `node --env-file=.env.local scripts/create-owner-invite.mjs`. It prints
 a private, one-use setup link; she chooses her own password, stored only as a
 scrypt hash in Neon.
 
+If a password is lost, "Forgot password?" on the login page emails a one-use,
+one-hour link to the pantry's own inbox (`CONTACT_EMAIL`), never to an address
+the visitor types. It needs `RESEND_API_KEY` and `MAIL_FROM`, and no migration.
+
 ## Ordering launch
 
 The owner requested immediate opening on **October 7, 2026**. The order API and

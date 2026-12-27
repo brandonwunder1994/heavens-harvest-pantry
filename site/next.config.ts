@@ -32,6 +32,7 @@ const nextConfig: NextConfig = {
       { source: "/api/mock/:path*", headers: [{ key: "Cache-Control", value: "private, no-store" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
       { source: "/order/thank-you", headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }, { key: "Referrer-Policy", value: "no-referrer" }] },
       { source: "/owner/:path*", headers: [{ key: "Cache-Control", value: "private, no-store, max-age=0" }, { key: "X-Robots-Tag", value: "noindex, nofollow" }] },
+      { source: "/owner/reset-password", headers: [{ key: "Referrer-Policy", value: "no-referrer" }] },
       {
         source: "/qr.svg",
         headers: [{ key: "Cache-Control", value: "public, max-age=0, must-revalidate" }],

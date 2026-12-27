@@ -4,6 +4,12 @@ import { promisify } from "node:util";
 const scrypt = promisify(scryptCb) as (password: string, salt: string, keylen: number) => Promise<Buffer>;
 export type PasswordChangeInput = { username: string; currentPassword: string; newPassword: string; confirmPassword: string };
 
+export function newPasswordProblem(password: string, confirmation: string): "short" | "long" | "match" | null {
+  if (password.length < 12) return "short";
+  if (password.length > 256) return "long";
+  return password === confirmation ? null : "match";
+}
+
 export function passwordChangeProblem(input: PasswordChangeInput): string | null {
   if (!input.username.trim() || !input.currentPassword) return "Enter your username and current password.";
   if (input.username.trim().length > 64) return "Use the username you normally sign in with.";
